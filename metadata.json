@@ -1,0 +1,6 @@
+{
+  "name": "MD Mejan — Portfolio & Live Interpreter",
+  "description": "Portfolio website of MD Mejan (SK MD Mizanur Rahaman) — UI Designer, Web Developer & SaaS Builder with real-time Gemini Live speech-to-speech translation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,249 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  Compass,
+  PenTool,
+  Code2,
+  Rocket,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+} from "lucide-react";
+import { DICTIONARY, type Language } from "../data/portfolioData";
+import { clamp, getNextTestimonialIndex } from "../utils/portfolioLogic";
+
+interface ProcessAndTestimonialsProps {
+  lang: Language;
+}
+
+const STEP_ICONS = [Compass, PenTool, Code2, Rocket];
+
+export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
+  const process = DICTIONARY[lang].process;
+  const testimonials = DICTIONARY[lang].testimonials;
+  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-display";
+  const subFont = lang === "bn" ? "font-bn font-semibold" : "font-sub";
+
+  // Vertical progress fill tied to scroll inside #process
+  const processRef = useRef<HTMLDivElement>(null);
+  const [lineProgress, setLineProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const el = processRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      const total = rect.height;
+      const scrolledInto = viewportH * 0.65 - rect.top;
+      setLineProgress(clamp((scrolledInto / Math.max(1, total)) * 100, 0, 100));
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    return () => window.removeEventListener("scroll", updateProgress);
+  }, []);
+
+  // Testimonials auto-transferring slider (every 4.5s), pause on hover, swipe on touch
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const totalQuotes = testimonials.items.length;
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => getNextTestimonialIndex(prev, 1, totalQuotes));
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [paused, totalQuotes]);
+
+  const currentQuote = testimonials.items[activeIdx];
+  const initials = currentQuote.name
+    .split(" ")
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("");
+
+  return (
+    <>
+      {/* ================================================================
+          PROCESS SECTION
+          ================================================================ */}
+      <section id="process" className="py-12 sm:py-16 lg:py-18">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10 reveal-item">
+            <p className="text-sm font-semibold text-[var(--accent)] mb-2">
+              {process.kicker}
+            </p>
+            <h2 className={`${headingFont} text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--text)]`}>
+              {process.heading}
+            </h2>
+          </div>
+
+          <div ref={processRef} className="relative pl-8 sm:pl-12">
+            {/* Vertical Progress Rail */}
+            <div
+              aria-hidden="true"
+              className="absolute left-3 sm:left-4 top-2 bottom-2 w-0.5 bg-[var(--border)] rounded-full overflow-hidden"
+            >
+              <div
+                className="w-full bg-[var(--accent)] transition-[height] duration-150 ease-out"
+                style={{ height: `${lineProgress}%` }}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-6">
+              {process.steps.map((step, idx) => {
+                const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+                return (
+                  <article
+                    key={step.num}
+                    className="reveal-item glass-card p-6 sm:p-7 relative"
+                  >
+                    <div className="flex items-center justify-between gap-4 mb-4">
+                      <span className="outlined-num text-4xl sm:text-5xl">
+                        {step.num}
+                      </span>
+                      <span className="w-10 h-10 rounded-xl bg-[var(--glow)] border border-[var(--border)] inline-flex items-center justify-center text-[var(--accent)]">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h3 className={`${subFont} text-2xl text-[var(--text)]`}>{step.title}</h3>
+                    <p className="mt-2 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          TESTIMONIALS SLIDER SECTION
+          ================================================================ */}
+      <section aria-label={testimonials.regionAria} className="py-12 sm:py-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10 reveal-item">
+            <p className="text-sm font-semibold text-[var(--accent)] mb-2">
+              {testimonials.kicker}
+            </p>
+            <h2 className={`${headingFont} text-4xl sm:text-5xl leading-none text-[var(--text)]`}>
+              {testimonials.heading}
+            </h2>
+          </div>
+
+          <div
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartX.current;
+              const endX = e.changedTouches[0]?.clientX;
+              if (startX !== null && endX !== undefined) {
+                const diff = endX - startX;
+                if (Math.abs(diff) > 40) {
+                  setActiveIdx((prev) =>
+                    getNextTestimonialIndex(prev, diff < 0 ? 1 : -1, totalQuotes)
+                  );
+                }
+              }
+              touchStartX.current = null;
+            }}
+            className="glass-card overflow-hidden p-7 sm:p-10 relative border-[var(--border-strong)]"
+          >
+            {/* Top Auto-Transfer Progress Indicator */}
+            <div
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-[3px] bg-[var(--border)]/40 overflow-hidden"
+            >
+              {!paused && (
+                <div
+                  key={`bar-${activeIdx}`}
+                  className="testimonial-progress-fill h-full bg-gradient-to-r from-[#0f7a5c] to-[#2fd6a1]"
+                />
+              )}
+            </div>
+
+            <div key={activeIdx} className="testimonial-transfer">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <span className="w-10 h-10 rounded-xl bg-[var(--accent)]/12 border border-[var(--accent)]/35 inline-flex items-center justify-center text-[var(--accent)]">
+                  <Quote className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="rounded-lg bg-[var(--accent)]/12 border border-[var(--accent)]/35 px-3 py-1 text-xs font-modern font-semibold text-[var(--accent)] tracking-wide">
+                  {currentQuote.outcome}
+                </span>
+              </div>
+
+              <blockquote className="font-modern text-lg sm:text-2xl font-medium text-[var(--text)] leading-relaxed min-h-[104px]">
+                “{currentQuote.quote}”
+              </blockquote>
+
+              <div className="mt-7 pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0f7a5c] to-[#2fd6a1] text-[#041711] font-modern font-bold text-sm inline-flex items-center justify-center shrink-0 shadow"
+                  >
+                    {initials}
+                  </span>
+                  <div>
+                    <p className="font-modern font-bold text-base sm:text-lg text-[var(--text)]">
+                      {currentQuote.name}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[var(--muted)]">
+                      {currentQuote.role} · {currentQuote.company}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    aria-label={testimonials.prevAria}
+                    onClick={() =>
+                      setActiveIdx((prev) => getNextTestimonialIndex(prev, -1, totalQuotes))
+                    }
+                    className="w-11 h-11 rounded-xl border border-[var(--border)] inline-flex items-center justify-center text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={testimonials.nextAria}
+                    onClick={() =>
+                      setActiveIdx((prev) => getNextTestimonialIndex(prev, 1, totalQuotes))
+                    }
+                    className="w-11 h-11 rounded-xl border border-[var(--border)] inline-flex items-center justify-center text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Slider Pagination Indicators */}
+            <div className="mt-6 flex items-center justify-center gap-2">
+              {testimonials.items.map((item, idx) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  aria-label={`${testimonials.dotAriaPrefix} ${idx + 1}`}
+                  aria-current={idx === activeIdx ? "true" : undefined}
+                  onClick={() => setActiveIdx(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeIdx
+                      ? "w-8 bg-[var(--accent)]"
+                      : "w-2 bg-[var(--border-strong)] hover:bg-[var(--muted)]"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

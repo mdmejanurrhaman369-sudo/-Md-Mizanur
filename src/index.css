@@ -1,0 +1,469 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   CSS Variables — Dark (Default) & Light Theme
+   ========================================================================== */
+:root {
+  --bg: #0b1f1a;
+  --bg-deep: #050f0c;
+  --surface: #12332a;
+  --surface-elevated: #153c31;
+  --surface-glass: rgba(14, 41, 34, 0.78);
+  --footer-wave: #113a2f;
+  --text: #f1fbf7;
+  --muted: #9fc9b9;
+  --accent: #2fd6a1;
+  --accent-2: #0f7a5c;
+  --border: rgba(47, 214, 161, 0.25);
+  --border-strong: rgba(47, 214, 161, 0.52);
+  --glow: rgba(47, 214, 161, 0.22);
+  --btn-text: #041711;
+  --gutter-bg: #030506;
+  --shadow-card: 0 20px 50px rgba(2, 10, 8, 0.45);
+  --font-display: "Bebas Neue", "Hind Siliguri", sans-serif;
+  --font-sub: "Oswald", "Hind Siliguri", sans-serif;
+  --font-editorial: "Syne", "Space Grotesk", sans-serif;
+  --font-modern: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", "Hind Siliguri", sans-serif;
+  --font-bn: "Hind Siliguri", "Inter", sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #eafbf3;
+  --bg-deep: #dcf4e9;
+  --surface: #ffffff;
+  --surface-elevated: #f6fdf9;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --footer-wave: #cbeadf;
+  --text: #0a1f18;
+  --muted: #3d5c50;
+  --accent: #00b074;
+  --accent-2: #2fd6a1;
+  --border: rgba(0, 176, 116, 0.24);
+  --border-strong: rgba(0, 176, 116, 0.52);
+  --glow: rgba(0, 196, 132, 0.18);
+  --btn-text: #041a12;
+  --gutter-bg: #ffffff;
+  --shadow-card: 0 18px 40px rgba(10, 31, 24, 0.08);
+}
+
+/* ==========================================================================
+   Base & Typography
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--gutter-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.site-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1281px) {
+  .site-shell {
+    box-shadow:
+      inset 1px 0 0 var(--border),
+      inset -1px 0 0 var(--border);
+  }
+}
+
+[lang="bn"],
+html[lang="bn"] body {
+  font-family: var(--font-bn);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.font-sub {
+  font-family: var(--font-sub);
+  font-weight: 500;
+}
+
+.font-bn {
+  font-family: var(--font-bn);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-modern {
+  font-family: var(--font-modern);
+}
+
+/* Accessible visible focus styles in both dark & light themes */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Layered Background & Subtle Grain
+   ========================================================================== */
+.cinematic-backdrop {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 72% 14%, var(--glow) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 15% 45%, rgba(15, 122, 92, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  transition: background-color 300ms ease;
+}
+
+[data-theme="light"] .cinematic-backdrop {
+  background-image:
+    radial-gradient(ellipse 75% 55% at 72% 14%, rgba(15, 157, 116, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 15% 45%, rgba(47, 214, 161, 0.1) 0%, transparent 70%),
+    linear-gradient(180deg, #f2fbf7 0%, #e7f6ef 100%);
+}
+
+/* ==========================================================================
+   Components: Glass Cards, Outlined Numbers, Mint Gradient Buttons
+   ========================================================================== */
+.glass-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color 300ms ease,
+    border-color 200ms ease,
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-strong);
+}
+
+.btn-mint {
+  background: linear-gradient(90deg, #17a47c 0%, #2fd6a1 100%);
+  color: var(--btn-text);
+  font-weight: 600;
+  border-radius: 12px;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease,
+    box-shadow 180ms ease;
+  box-shadow: 0 8px 24px rgba(47, 214, 161, 0.24);
+}
+
+.btn-mint:hover {
+  background: linear-gradient(90deg, #2fd6a1 0%, #17a47c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(47, 214, 161, 0.34);
+}
+
+.btn-mint:active {
+  transform: translateY(0);
+}
+
+.btn-outline-mint {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  font-weight: 500;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline-mint:hover {
+  background: var(--glow);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.outlined-num {
+  font-family: var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  line-height: 0.9;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Animations: Marquee, Floating Ring, Reveal, Reduced Motion
+   ========================================================================== */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.footer-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(47, 214, 161, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 214, 161, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  75%,
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes blinkCaret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-caret {
+  animation: blinkCaret 0.9s step-end infinite;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+  animation: letterReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll reveal helper classes */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dropdown panel entrance */
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-panel {
+  transform-origin: top center;
+  animation: dropdownReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Pointer click shockwave burst */
+@keyframes clickBurst {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+}
+
+.click-burst-ring {
+  position: fixed;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 18px var(--glow);
+  animation: clickBurst 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Orbital motion graphic behind portrait */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring {
+  animation: orbitSpin 30s linear infinite;
+}
+
+.orbit-ring-reverse {
+  animation: orbitSpinReverse 30s linear infinite;
+}
+
+/* Slice-slide platform cards */
+.slice-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.slice-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(47, 214, 161, 0.14) 50%, transparent 80%);
+  transform: translateX(-115%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.slice-card:hover::after,
+.slice-card[data-active="true"]::after {
+  transform: translateX(115%);
+}
+
+/* Editorial line-by-line smooth rise animation */
+@keyframes spotlightSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.spotlight-swap {
+  animation: spotlightSwap 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-line {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-line.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Smooth auto-transfer animation for Testimonials */
+@keyframes testimonialTransfer {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.testimonial-transfer {
+  animation: testimonialTransfer 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes testimonialProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.testimonial-progress-fill {
+  transform-origin: left center;
+  animation: testimonialProgress 4500ms linear both;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .wa-pulse-ring,
+  .typing-caret,
+  .hero-letter,
+  .orbit-ring,
+  .orbit-ring-reverse,
+  .dropdown-panel,
+  .click-burst-ring,
+  .spotlight-swap {
+    animation: none !important;
+  }
+  .reveal-item,
+  .reveal-line {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
