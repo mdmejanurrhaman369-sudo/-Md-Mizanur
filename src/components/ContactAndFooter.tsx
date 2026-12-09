@@ -362,11 +362,11 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
           </svg>
 
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <p className="font-modern text-xs font-bold uppercase tracking-[0.26em] text-[var(--accent)] mb-2">
+            <p className="font-modern text-xs sm:text-[13px] font-semibold tracking-[0.06em] text-[#0a1f18] dark:text-white mb-2">
               {f.tagline}
             </p>
-            <h2 className="font-sub font-bold text-2xl sm:text-3xl lg:text-4xl leading-[1.05] tracking-tight text-[var(--text)]">
-              SUBSCRIBE TO RECEIVE PROJECT UPDATES
+            <h2 className="font-sub font-bold text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-tight text-[var(--text)] text-balance">
+              Subscribe To Receive Project Updates
             </h2>
 
             <form
@@ -429,8 +429,15 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
                 <p className="font-modern text-base font-bold text-[var(--text)]">
                   {BRAND_CONFIG.ownerFull.en}
                 </p>
-                <p className="font-modern text-sm text-[var(--muted)] max-w-sm leading-relaxed">
-                  Founder · Fayex Digital Solutions. Crafting fast interfaces, AI web apps &amp; scalable SaaS.
+                <p className="font-modern text-sm text-[var(--muted)] max-w-sm leading-relaxed text-pretty">
+                  Founder,{" "}
+                  <a
+                    href="#home"
+                    className="font-semibold text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-2 transition-colors"
+                  >
+                    Fayex
+                  </a>{" "}
+                  Digital Solutions. Crafting fast interfaces, AI web apps &amp; scalable SaaS.
                 </p>
 
                 <div className="flex items-center gap-3 pt-1">
@@ -576,7 +583,17 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
 
             <div className="pt-6 text-center text-xs font-modern text-[var(--muted)]">
               <p>
-                {f.copyright} · Founder, Fayex Digital Solutions
+                {f.copyright}
+                <span className="ml-1">
+                  Founder,{" "}
+                  <a
+                    href="#home"
+                    className="font-semibold text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--accent)]/50 underline-offset-2 transition-colors"
+                  >
+                    Fayex
+                  </a>{" "}
+                  Digital Solutions
+                </span>
               </p>
             </div>
           </div>

@@ -315,12 +315,12 @@ export function LiveTranslatorSection({ lang }: LiveTranslatorSectionProps) {
                 {t.kicker}
               </p>
               <h2
-                className={`${headingFont} text-xl sm:text-2xl lg:text-[1.65rem] leading-tight text-[var(--text)] flex items-center gap-2.5`}
+                className={`${headingFont} text-[clamp(1.22rem,5.2vw,1.9rem)] sm:text-2xl lg:text-[1.85rem] leading-tight text-[var(--text)] flex items-center gap-2.5 whitespace-nowrap`}
               >
                 <Languages className="w-6 h-6 text-[var(--accent)] shrink-0" aria-hidden="true" />
                 <span>{t.heading}</span>
               </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-[var(--muted)] max-w-2xl">
+              <p className="mt-2.5 text-[13px] sm:text-sm text-[var(--muted)] max-w-[440px] leading-relaxed text-pretty">
                 {t.subtitle}
               </p>
             </div>

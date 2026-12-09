@@ -45,8 +45,15 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
             <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
               {about.heading}
             </h2>
-            <p className="mt-3 text-base sm:text-lg font-normal leading-relaxed text-[var(--muted)]">
-              {about.lines[0]}
+            <p className="mt-3 text-base sm:text-lg font-normal leading-relaxed text-[var(--muted)] text-pretty">
+              Building{" "}
+              <a
+                href="#home"
+                className="font-semibold text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--accent)]/55 underline-offset-2 transition-colors"
+              >
+                Fayex
+              </a>
+              , a next-gen platform for communities and digital services.
             </p>
           </div>
         </div>
@@ -55,21 +62,21 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
       <section id="services" className="pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pb-7">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* 01 / 02 / 03 Outlined Numbered Cards Pulled Directly Up Under About */}
-          <div className="grid grid-cols-1 min-[900px]:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 min-[900px]:grid-cols-3 gap-4 sm:gap-5 items-stretch">
             {services.cards.map((card, idx) => (
               <article
                 key={card.num}
                 style={{ transitionDelay: `${idx * 80}ms` }}
-                className="reveal-item glass-card p-5 sm:p-6 flex items-start gap-4"
+                className="reveal-item glass-card h-full p-5 sm:p-6 flex items-start gap-4"
               >
                 <span className="outlined-num text-5xl sm:text-6xl shrink-0">
                   {card.num}
                 </span>
                 <div>
-                  <h3 className="font-sub font-bold text-lg sm:text-xl text-[var(--text)] tracking-tight">
+                  <h3 className="font-sub font-bold text-lg sm:text-xl text-[var(--text)] tracking-tight text-balance">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
+                  <p className="mt-1.5 text-[13.5px] sm:text-sm text-[var(--muted)] leading-relaxed text-pretty">
                     {card.desc}
                   </p>
                 </div>

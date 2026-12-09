@@ -351,22 +351,22 @@ export const DICTIONARY = {
     },
     services: {
       kicker: "Capabilities & Tiers",
-      heading: "AI-DRIVEN BUILDS",
+      heading: "AI-Driven Builds",
       cards: [
         {
           num: "01",
           title: "UI/UX & Product Design",
-          desc: "Conversion-ready interfaces, design systems, and clickable prototypes crafted with sharp typography and clarity.",
+          desc: "Conversion-ready interfaces, design systems, and interactive prototypes crafted with sharp clarity.",
         },
         {
           num: "02",
           title: "Full-Stack AI Web Apps",
-          desc: "Responsive, fast-loading AI web applications and high-impact landing pages engineered for speed and scale.",
+          desc: "Responsive, fast-loading AI web applications and high-impact landing pages engineered for scale.",
         },
         {
           num: "03",
           title: "SaaS & Business Platforms",
-          desc: "End-to-end subscription SaaS products, automation dashboards, and custom POS/billing systems built to scale.",
+          desc: "End-to-end subscription SaaS products, automation dashboards, and custom POS billing systems.",
         },
       ],
       marqueeAria: "AI & Social Tech Stack",
@@ -433,7 +433,7 @@ export const DICTIONARY = {
     },
     work: {
       kicker: "Portfolio & Proposal Highlights",
-      heading: "SELECTED WORK",
+      heading: "Selected Work",
       filterAria: "Filter projects by category",
       viewProject: "View Project",
       closeModal: "Close project preview",
@@ -448,34 +448,34 @@ export const DICTIONARY = {
     },
     process: {
       kicker: "Workflow",
-      heading: "THE 4-STEP PROCESS",
+      heading: "The 4-Step Process",
       steps: [
         {
           num: "01",
           title: "Understand",
-          desc: "Deep discovery into your business model, user pain points, and target metrics.",
+          desc: "Deep discovery into your business model, user pain points, and target growth metrics.",
         },
         {
           num: "02",
           title: "Design",
-          desc: "High-contrast wireframes, interactive prototypes, and pixel-accurate visual language.",
+          desc: "High-contrast wireframes, clickable prototypes, and a pixel-accurate visual language.",
         },
         {
           num: "03",
           title: "Develop",
-          desc: "Clean, modular frontend & backend code built for speed, security, and scalability.",
+          desc: "Clean, modular frontend and backend architecture engineered for speed and security.",
         },
         {
           num: "04",
           title: "Deliver",
-          desc: "Thorough browser QA, deployment, documentation, and hands-on launch support.",
+          desc: "Thorough browser QA testing, live cloud deployment, documentation, and launch care.",
         },
       ],
     },
     testimonials: {
       regionAria: "Client testimonials",
       kicker: "Testimonials",
-      heading: "CLIENT TRUST",
+      heading: "Client Trust",
       prevAria: "Previous testimonial",
       nextAria: "Next testimonial",
       dotAriaPrefix: "Show testimonial",
@@ -486,7 +486,7 @@ export const DICTIONARY = {
           name: "Rajesh Verma",
           role: "Uttar Pradesh",
           company: "India",
-          outcome: "2x faster daily billing workflow",
+          outcome: "2x Faster Daily Billing Workflow",
         },
         {
           quote:
@@ -494,7 +494,7 @@ export const DICTIONARY = {
           name: "Priya Deshmukh",
           role: "Mumbai",
           company: "India",
-          outcome: "+38% trial-to-paid conversion",
+          outcome: "+38% Trial-To-Paid Conversion",
         },
         {
           quote:
@@ -502,13 +502,13 @@ export const DICTIONARY = {
           name: "Arifuzzaman Khan",
           role: "West Bengal",
           company: "India",
-          outcome: "42% reduction in patient wait times",
+          outcome: "42% Reduction In Patient Wait Times",
         },
       ],
     },
     translator: {
       kicker: "Real-Time Interpreter",
-      heading: "LIVE SPEECH-TO-SPEECH TRANSLATOR",
+      heading: "Live Speech-Translator",
       subtitle:
         "Speak naturally in any language—hear real-time translated voice output powered by Gemini Live Translate.",
       targetLangLabel: "Translate Speech To",

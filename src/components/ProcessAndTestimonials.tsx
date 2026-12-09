@@ -91,13 +91,13 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
               />
             </div>
 
-            <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-5 items-stretch">
               {process.steps.map((step, idx) => {
                 const Icon = STEP_ICONS[idx % STEP_ICONS.length];
                 return (
                   <article
                     key={step.num}
-                    className="reveal-item glass-card p-5 sm:p-6 relative"
+                    className="reveal-item glass-card h-full p-5 sm:p-6 relative"
                   >
                     <div className="flex items-center justify-between gap-4 mb-3">
                       <span className="outlined-num text-4xl sm:text-5xl">
@@ -107,8 +107,8 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </span>
                     </div>
-                    <h3 className={`${subFont} text-2xl text-[var(--text)]`}>{step.title}</h3>
-                    <p className="mt-2 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                    <h3 className={`${subFont} text-2xl text-[var(--text)] text-balance`}>{step.title}</h3>
+                    <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-relaxed text-pretty">
                       {step.desc}
                     </p>
                   </article>

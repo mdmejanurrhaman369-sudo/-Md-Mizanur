@@ -134,14 +134,14 @@ export function WorkSection({
         {/* Project Cards Grid */}
         <div
           data-testid="work-project-grid"
-          className="grid grid-cols-1 sm:grid-cols-2 min-[900px]:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 min-[900px]:grid-cols-3 gap-6 items-stretch"
         >
           {visibleProjects.map((project) => (
             <button
               key={project.id}
               type="button"
               onClick={() => setSelectedProject(project)}
-              className={`group slice-card text-left glass-card overflow-hidden flex flex-col cursor-pointer transition-all duration-300 ${
+              className={`group slice-card h-full text-left glass-card overflow-hidden flex flex-col cursor-pointer transition-all duration-300 ${
                 project.id === "fayex-ecosystem"
                   ? "border-[var(--accent)]/55 ring-1 ring-[var(--accent)]/30 shadow-[0_14px_40px_rgba(47,214,161,0.12)]"
                   : ""
@@ -152,7 +152,7 @@ export function WorkSection({
               }`}
             >
               {/* Preview Frame */}
-              <div className="relative h-52 w-full overflow-hidden border-b border-[var(--border)]">
+              <div className="relative h-52 w-full overflow-hidden border-b border-[var(--border)] shrink-0">
                 <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                   <ProjectPreviewGraphic project={project} lang={lang} />
                 </div>
@@ -175,11 +175,11 @@ export function WorkSection({
                     <span className="text-[var(--muted)]">{project.year.en}</span>
                   </div>
 
-                  <h3 className="mt-2 font-sub text-xl text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                  <h3 className="mt-2 font-sub text-xl text-[var(--text)] group-hover:text-[var(--accent)] transition-colors text-balance">
                     {project.title.en}
                   </h3>
 
-                  <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
+                  <p className="mt-2 text-[13.5px] text-[var(--muted)] leading-relaxed text-pretty">
                     {project.summary.en}
                   </p>
                 </div>
