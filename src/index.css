@@ -9,7 +9,7 @@
   --bg-deep: #050f0c;
   --surface: #12332a;
   --surface-elevated: #153c31;
-  --surface-glass: rgba(14, 41, 34, 0.78);
+  --surface-glass: rgba(14, 41, 34, 0.88);
   --footer-wave: #113a2f;
   --text: #f1fbf7;
   --muted: #9fc9b9;
@@ -18,15 +18,15 @@
   --border: rgba(47, 214, 161, 0.25);
   --border-strong: rgba(47, 214, 161, 0.52);
   --glow: rgba(47, 214, 161, 0.22);
-  --btn-text: #041711;
+  --btn-text: #ffffff;
   --gutter-bg: #030506;
   --shadow-card: 0 20px 50px rgba(2, 10, 8, 0.45);
   --font-display: "Barlow Condensed", "Bebas Neue", "Hind Siliguri", sans-serif;
-  --font-sub: "Oswald", "Hind Siliguri", sans-serif;
-  --font-editorial: "Syne", "Space Grotesk", sans-serif;
-  --font-modern: "Space Grotesk", "Inter", sans-serif;
-  --font-body: "Inter", "Hind Siliguri", sans-serif;
-  --font-bn: "Hind Siliguri", "Inter", sans-serif;
+  --font-sub: "Syne", "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+  --font-editorial: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-modern: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+  --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
 }
 
 [data-theme="light"] {
@@ -43,7 +43,7 @@
   --border: rgba(0, 176, 116, 0.24);
   --border-strong: rgba(0, 176, 116, 0.52);
   --glow: rgba(0, 196, 132, 0.18);
-  --btn-text: #041a12;
+  --btn-text: #ffffff;
   --gutter-bg: #ffffff;
   --shadow-card: 0 18px 40px rgba(10, 31, 24, 0.08);
 }
@@ -149,10 +149,8 @@ html[lang="bn"] body {
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   transition:
-    background-color 300ms ease,
+    background-color 250ms ease,
     border-color 200ms ease,
     transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -162,21 +160,21 @@ html[lang="bn"] body {
 }
 
 .btn-mint {
-  background: linear-gradient(90deg, #17a47c 0%, #2fd6a1 100%);
-  color: var(--btn-text);
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
   font-weight: 600;
   border-radius: 12px;
   transition:
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
     filter 180ms ease,
     box-shadow 180ms ease;
-  box-shadow: 0 8px 24px rgba(47, 214, 161, 0.24);
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.28);
 }
 
 .btn-mint:hover {
-  background: linear-gradient(90deg, #2fd6a1 0%, #17a47c 100%);
+  background: linear-gradient(90deg, #047857 0%, #059669 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(47, 214, 161, 0.34);
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.38);
 }
 
 .btn-mint:active {
@@ -286,8 +284,19 @@ html[lang="bn"] body {
   animation: letterReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes drawerReveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .drawer-item-enter {
-  animation: letterReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: drawerReveal 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Scroll reveal helper classes */

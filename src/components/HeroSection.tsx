@@ -65,13 +65,19 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
   const ringRef = useRef<HTMLDivElement>(null);
   const outerTrackRef = useRef<SVGSVGElement>(null);
   const innerLineRef = useRef<SVGSVGElement>(null);
-  const headLightRef = useRef<HTMLDivElement>(null);
   const faceEffectRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<Array<HTMLDivElement | null>>([null, null, null, null, null, null]);
   const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const letterDistancesRef = useRef<number[]>([]);
   const radiusRef = useRef<number>(238);
   const handoffRef = useRef<number>(0);
+  const scrollYRef = useRef<number>(0);
+  const metricsRef = useRef<{ cx: number; cy: number; maxScroll: number; maxWaveR: number }>({
+    cx: 860,
+    cy: 340,
+    maxScroll: 2400,
+    maxWaveR: 1160,
+  });
 
   // Preload all PNG brand logos so chain swaps behind the torso stay crisp with zero flash
   useEffect(() => {
@@ -87,14 +93,29 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
     };
   }, []);
 
-  // Measure radial distance from behind-head portrait origin to every headline letter for water ripple pass
+  // Measure radial distance & origin coordinates only on mount/resize (never inside 60fps rAF loop)
   useEffect(() => {
-    const measureLetters = () => {
+    const measureLayout = () => {
       const originEl = ringRef.current;
       if (!originEl) return;
+
       const rr = originEl.getBoundingClientRect();
       const ox = rr.left + rr.width * 0.5;
       const oy = rr.top + rr.height * 0.42;
+
+      const shellEl = originEl.closest(".site-shell");
+      const shellRect = shellEl?.getBoundingClientRect();
+      const cx = ox - (shellRect ? shellRect.left : 0);
+      const cy = oy - (shellRect ? shellRect.top : -window.scrollY);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const maxWaveR = window.innerWidth >= 900 ? 1160 : 680;
+      metricsRef.current = { cx, cy, maxScroll, maxWaveR };
+
+      const rootEl = document.documentElement;
+      rootEl.style.setProperty("--ripple-cx", `${cx.toFixed(1)}px`);
+      rootEl.style.setProperty("--ripple-cy", `${cy.toFixed(1)}px`);
+      rootEl.style.setProperty("--ripple-d", `${(maxWaveR * 2).toFixed(0)}px`);
+
       letterDistancesRef.current = letterRefs.current.map((el) => {
         if (!el) return 420;
         const lr = el.getBoundingClientRect();
@@ -104,15 +125,21 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
       });
     };
 
-    const rafMeasure = window.requestAnimationFrame(measureLetters);
-    window.addEventListener("resize", measureLetters, { passive: true });
+    const rafMeasure = window.requestAnimationFrame(measureLayout);
+    const onScroll = () => {
+      scrollYRef.current = window.scrollY;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measureLayout, { passive: true });
     return () => {
       window.cancelAnimationFrame(rafMeasure);
-      window.removeEventListener("resize", measureLetters);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measureLayout);
     };
   }, []);
 
-  // Drive synced Aperture Orbit Reveal (0-0.3s compact, 0.3-1.2s curved expand locked onto outer ring, 1.2s+ continuous) + inner rotating arc + behind-head ripple
+  // Drive synced Aperture Orbit Reveal (0-0.3s compact, 0.3-1.2s curved expand, 1.2s+ continuous) + inner rotating arc + behind-head ripple
   useEffect(() => {
     const ringEl = ringRef.current;
     if (!ringEl) return;
@@ -156,16 +183,9 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
         innerLineRef.current.style.transform = `rotate(${innerDeg.toFixed(2)}deg)`;
       }
 
-      if (headLightRef.current) {
-        const hlR = slotR * 0.5;
-        const hx = hlR * Math.cos(upperAngleRad);
-        const hy = hlR * Math.sin(upperAngleRad);
-        headLightRef.current.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      }
-
       if (faceEffectRef.current) {
-        const lx = 50 + 20 * Math.cos(upperAngleRad);
-        const ly = 24 + 12 * Math.sin(upperAngleRad);
+        const lx = 50 + 12 * Math.cos(upperAngleRad);
+        const ly = 16 + 6 * Math.sin(upperAngleRad);
         faceEffectRef.current.style.setProperty("--lx", `${lx.toFixed(1)}%`);
         faceEffectRef.current.style.setProperty("--ly", `${ly.toFixed(1)}%`);
       }
@@ -202,6 +222,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
     let startTime: number | null = null;
     let rippleStart: number | null = null;
     let smoothScrollCarry = 0;
+    let lettersReset = false;
 
     const tick = (now: number) => {
       if (startTime === null) startTime = now;
@@ -216,42 +237,36 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
         setHandoffCount(nextHandoff);
       }
 
-      // Compute 5s behind-head water ripple wave + eased scroll carry across hero letters & page
+      // Compute 5s behind-head water ripple wave + eased scroll carry with zero layout reads
       const rippleElapsed = now - rippleStart;
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const targetScrollY = window.scrollY;
-      smoothScrollCarry += (targetScrollY * 0.72 - smoothScrollCarry) * 0.085;
+      const { maxScroll, maxWaveR } = metricsRef.current;
+      const targetScrollY = scrollYRef.current;
+      smoothScrollCarry += (targetScrollY * 0.72 - smoothScrollCarry) * 0.09;
       const scrollRatio = Math.min(1, targetScrollY / maxScroll);
-      const maxWaveR = window.innerWidth >= 900 ? 1160 : 680;
 
       const waveState = computeRippleState(rippleElapsed, maxWaveR, smoothScrollCarry, scrollRatio);
 
       const rootEl = document.documentElement;
-      const originRect = ringEl.getBoundingClientRect();
-      const shellEl = ringEl.closest(".site-shell");
-      const shellRect = shellEl?.getBoundingClientRect();
-      const cx = originRect.left - (shellRect ? shellRect.left : 0) + originRect.width * 0.5;
-      const cy = originRect.top - (shellRect ? shellRect.top : -window.scrollY) + originRect.height * 0.42;
-      rootEl.style.setProperty("--ripple-r", `${waveState.radiusPx.toFixed(1)}px`);
+      const scaleRatio = Math.min(1.8, Math.max(0.02, waveState.radiusPx / maxWaveR));
+      rootEl.style.setProperty("--ripple-s", scaleRatio.toFixed(4));
       rootEl.style.setProperty("--ripple-op", `${waveState.opacity}`);
-      rootEl.style.setProperty("--ripple-cx", `${cx.toFixed(1)}px`);
-      rootEl.style.setProperty("--ripple-cy", `${cy.toFixed(1)}px`);
 
       const introActive = rippleElapsed <= RIPPLE_INTRO_DURATION_MS + 350;
       const dists = letterDistancesRef.current;
-      for (let idx = 0; idx < letterRefs.current.length; idx++) {
-        const span = letterRefs.current[idx];
-        if (!span) continue;
-        if (!introActive) {
-          span.style.transform = "";
-          continue;
+      if (introActive) {
+        lettersReset = false;
+        for (let idx = 0; idx < letterRefs.current.length; idx++) {
+          const span = letterRefs.current[idx];
+          if (!span) continue;
+          const dist = dists[idx] ?? 420;
+          const liftPx = computeLetterRippleLiftPx(waveState.radiusPx, dist, 118, 3.2);
+          span.style.transform = liftPx > 0.05 ? `translate3d(0, -${liftPx}px, 0)` : "";
         }
-        const dist = dists[idx] ?? 420;
-        const liftPx = computeLetterRippleLiftPx(waveState.radiusPx, dist, 118, 3.2);
-        span.style.transform = liftPx > 0.05 ? `translate3d(0, -${liftPx}px, 0)` : "";
+      } else if (!lettersReset) {
+        lettersReset = true;
+        for (const span of letterRefs.current) {
+          if (span) span.style.transform = "";
+        }
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -297,7 +312,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                       ref={(el) => {
                         letterRefs.current[idx] = el;
                       }}
-                      className="inline-block will-change-transform transition-transform duration-100 ease-out"
+                      className="inline-block will-change-transform"
                     >
                       {ch}
                     </span>
@@ -318,7 +333,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                       ref={(el) => {
                         letterRefs.current[idx] = el;
                       }}
-                      className="inline-block will-change-transform transition-transform duration-100 ease-out"
+                      className="inline-block will-change-transform"
                     >
                       {ch}
                     </span>
@@ -344,7 +359,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                       ref={(el) => {
                         letterRefs.current[idx] = el;
                       }}
-                      className="inline-block will-change-transform transition-transform duration-100 ease-out"
+                      className="inline-block will-change-transform"
                     >
                       {ch}
                     </span>
@@ -357,17 +372,17 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
             <div className="mt-6 sm:mt-8 flex flex-nowrap items-center gap-2 sm:gap-3.5 w-full min-[900px]:w-auto">
               <a
                 href="#work"
-                className="btn-mint flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-3 sm:px-7 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[13px] min-[375px]:text-sm sm:text-base font-bold whitespace-nowrap active:scale-95"
+                className="btn-mint font-editorial flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-3 sm:px-7 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[13px] min-[375px]:text-sm sm:text-base font-bold text-white whitespace-nowrap active:scale-95"
               >
-                <span>{t.viewWork}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+                <span className="text-white">{t.viewWork}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-white" aria-hidden="true" />
               </a>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline-mint wa-24h-pill flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-5 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[12px] min-[375px]:text-[13px] sm:text-base font-semibold whitespace-nowrap active:scale-95 group"
+                className="btn-outline-mint font-editorial wa-24h-pill flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-5 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[12px] min-[375px]:text-[13px] sm:text-base font-semibold whitespace-nowrap active:scale-95 group"
               >
                 <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#25D366] text-white inline-flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
                   <WhatsAppIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -456,17 +471,56 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                     </svg>
                   </div>
 
-                  {/* Soft studio glow behind head/upper shoulders */}
-                  <div
-                    ref={headLightRef}
+                  {/* Triangular overhead spotlight beam: two crisp rays converge to one narrow apex above and widen to ~1 inch at the head */}
+                  <svg
+                    viewBox="0 0 200 200"
+                    data-testid="hero-triangle-beam"
                     aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 z-[2] w-36 h-36 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full pointer-events-none"
-                    style={{
-                      transform: "translate3d(0px, -120px, 0) translate(-50%, -50%)",
-                      background:
-                        "radial-gradient(circle, rgba(94, 248, 196, 0.26) 0%, rgba(47, 214, 161, 0.1) 48%, transparent 74%)",
-                    }}
-                  />
+                    className="pointer-events-none absolute inset-0 w-full h-full z-[2] overflow-visible"
+                  >
+                    <defs>
+                      <linearGradient id="hero-triangle-fill" x1="50%" y1="3%" x2="50%" y2="82%">
+                        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.46" />
+                        <stop offset="30%" stopColor="var(--accent)" stopOpacity="0.26" />
+                        <stop offset="58%" stopColor="var(--accent)" stopOpacity="0.14" />
+                        <stop offset="85%" stopColor="var(--accent)" stopOpacity="0.03" />
+                        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+                      </linearGradient>
+                      <linearGradient id="hero-triangle-core" x1="50%" y1="3%" x2="50%" y2="74%">
+                        <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.38" />
+                        <stop offset="48%" stopColor="var(--accent)" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+                      </linearGradient>
+                      <linearGradient id="hero-triangle-edge" x1="50%" y1="3%" x2="50%" y2="70%">
+                        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.6" />
+                        <stop offset="48%" stopColor="var(--accent)" stopOpacity="0.24" />
+                        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    {/* Main widening focus triangle (~1 inch wide at head) */}
+                    <polygon points="100,4 64.5,152 135.5,152" fill="url(#hero-triangle-fill)" />
+                    {/* Brighter inner optical beam */}
+                    <polygon points="100,4 83,134 117,134" fill="url(#hero-triangle-core)" />
+                    {/* Left & right converging focus edge rays meeting at one pointed apex */}
+                    <line
+                      x1="100"
+                      y1="4"
+                      x2="70"
+                      y2="130"
+                      stroke="url(#hero-triangle-edge)"
+                      strokeWidth="0.9"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="100"
+                      y1="4"
+                      x2="130"
+                      y2="130"
+                      stroke="url(#hero-triangle-edge)"
+                      strokeWidth="0.9"
+                      strokeLinecap="round"
+                    />
+                  </svg>
 
                   {/* z-[10] 6 Solid Crisp Upright Orbit Badges (5 Visible Outside + 1 Hidden Behind Solid Chest at 90°) */}
                   {activeQueueIndices.map((queueIdx, slotIndex) => {

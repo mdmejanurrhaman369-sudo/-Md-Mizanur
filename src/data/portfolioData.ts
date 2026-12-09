@@ -309,10 +309,10 @@ export const DICTIONARY = {
         { label: "SaaS Platform", desc: "Scalable multi-tenant software", href: "#services" },
       ],
       mobileSubItems: [
-        { label: "Marketing", href: "#services" },
-        { label: "Video Editing", href: "#services" },
-        { label: "Development", href: "#services" },
         { label: "AI Automation", href: "#services" },
+        { label: "Development", href: "#services" },
+        { label: "Video Editing", href: "#services" },
+        { label: "Marketing", href: "#services" },
         { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
@@ -590,10 +590,10 @@ export const DICTIONARY = {
         { label: "স্যাস প্ল্যাটফর্ম", desc: "পূর্ণাঙ্গ সাবস্ক্রিপশন সফটওয়্যার", href: "#services" },
       ],
       mobileSubItems: [
-        { label: "Marketing", href: "#services" },
-        { label: "Video Editing", href: "#services" },
-        { label: "Development", href: "#services" },
         { label: "AI Automation", href: "#services" },
+        { label: "Development", href: "#services" },
+        { label: "Video Editing", href: "#services" },
+        { label: "Marketing", href: "#services" },
         { label: "Portfolio", href: "#work" },
       ],
       workMenu: [

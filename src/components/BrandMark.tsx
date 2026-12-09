@@ -70,8 +70,8 @@ export function BrandMark({
       )}
       {showWordmark && (
         <span
-          className={`text-xl tracking-wider text-[var(--text)] whitespace-nowrap ${
-            lang === "bn" ? "font-bn font-bold" : "font-display"
+          className={`text-lg sm:text-xl tracking-[0.06em] text-[var(--text)] dark:text-white whitespace-nowrap ${
+            lang === "bn" ? "font-bn font-bold" : "font-editorial font-extrabold"
           }`}
         >
           {label}

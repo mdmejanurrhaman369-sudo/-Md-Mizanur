@@ -20,8 +20,8 @@ const STEP_ICONS = [Compass, PenTool, Code2, Rocket];
 export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
   const process = DICTIONARY[lang].process;
   const testimonials = DICTIONARY[lang].testimonials;
-  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-display";
-  const subFont = lang === "bn" ? "font-bn font-semibold" : "font-sub";
+  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-editorial font-bold tracking-tight";
+  const subFont = lang === "bn" ? "font-bn font-semibold" : "font-sub font-bold";
 
   // Vertical progress fill tied to scroll inside #process
   const processRef = useRef<HTMLDivElement>(null);

@@ -92,7 +92,7 @@ export function ContactSection({ lang: _lang }: ContactAndFooterProps) {
             <p className="text-sm font-semibold text-[var(--accent)] mb-2">
               {c.kicker}
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--text)]">
+            <h2 className="font-editorial font-bold text-3xl sm:text-4xl lg:text-5xl leading-none tracking-tight text-[var(--text)]">
               {c.heading}
             </h2>
           </div>
@@ -365,7 +365,7 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
             <p className="font-modern text-xs font-bold uppercase tracking-[0.26em] text-[var(--accent)] mb-2">
               {f.tagline}
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.94] tracking-wide text-[var(--text)]">
+            <h2 className="font-editorial font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.02] tracking-tight text-[var(--text)]">
               SUBSCRIBE TO RECEIVE PROJECT UPDATES
             </h2>
 

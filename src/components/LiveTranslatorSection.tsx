@@ -27,7 +27,7 @@ type SessionStatus = "idle" | "connecting" | "active" | "error";
 
 export function LiveTranslatorSection({ lang }: LiveTranslatorSectionProps) {
   const t = DICTIONARY[lang].translator;
-  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-display";
+  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-editorial font-bold tracking-tight";
 
   const [targetLang, setTargetLang] = useState("bn");
   const [voiceName, setVoiceName] = useState("mirror");

@@ -87,7 +87,7 @@ export function WorkSection({
             <p className="text-sm font-modern font-semibold text-[var(--accent)] mb-2">
               {t.kicker}
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--text)]">
+            <h2 className="font-editorial font-bold text-3xl sm:text-4xl lg:text-5xl leading-none tracking-tight text-[var(--text)]">
               {t.heading}
             </h2>
           </div>
@@ -107,9 +107,9 @@ export function WorkSection({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onSelectCategory(cat.value)}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-modern font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
-                        ? "bg-[var(--accent)] text-[#041711] font-semibold"
+                        ? "bg-[#059669] text-white font-semibold shadow-sm"
                         : "text-[var(--muted)] hover:text-[var(--text)]"
                     }`}
                   >

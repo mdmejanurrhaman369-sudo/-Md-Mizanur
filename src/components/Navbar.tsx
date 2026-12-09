@@ -111,8 +111,17 @@ export function Navbar({
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    setClickedHref(null);
+  }, [activeSection]);
+
   const handleAnchorClick = (href?: string) => {
-    if (href) setClickedHref(href);
+    if (href) {
+      setClickedHref(href);
+      window.setTimeout(() => {
+        setClickedHref((prev) => (prev === href ? null : prev));
+      }, 900);
+    }
     setMobileOpen(false);
     setOpenDropdown(null);
   };
@@ -128,12 +137,14 @@ export function Navbar({
     }
   };
 
-  const linkClass = (id: string) =>
-    `nav-link-fx relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
-      activeSection === id || clickedHref === `#${id}`
-        ? "text-[var(--accent)] font-semibold"
-        : "text-[var(--muted)] hover:text-[var(--text)]"
+  const linkClass = (id: string) => {
+    const isActive = activeSection === id || clickedHref === `#${id}`;
+    return `nav-link-fx font-editorial relative py-1.5 text-[13.5px] tracking-[0.02em] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
+      isActive
+        ? "text-[#047857] dark:text-[#2fd6a1]"
+        : "text-[#0a1f18]/85 hover:text-[#047857] dark:text-white/95 dark:hover:text-[#2fd6a1]"
     }`;
+  };
 
   // Mobile Menu sequence: Title Case (first letter capitalized), compact bold hierarchy, larger submenu items
   const mobileNavItems = [
@@ -353,12 +364,12 @@ export function Navbar({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden min-[900px]:inline-flex items-center gap-2 h-10 px-4 text-xs sm:text-sm font-semibold btn-mint wa-24h-pill whitespace-nowrap shrink-0 active:scale-95 group"
+                className="hidden min-[900px]:inline-flex items-center gap-2 h-10 px-4 text-xs sm:text-sm font-editorial font-bold text-white btn-mint wa-24h-pill whitespace-nowrap shrink-0 active:scale-95 group"
               >
-                <span className="w-5 h-5 rounded-full bg-[#25D366] text-white inline-flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
+                <span className="w-5 h-5 rounded-full bg-[#25D366] text-white ring-1 ring-white/55 inline-flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
                   <WhatsAppIcon className="w-3.5 h-3.5" />
                 </span>
-                <span>{t.available24h}</span>
+                <span className="text-white">{t.available24h}</span>
               </a>
             </div>
           </div>
@@ -382,25 +393,19 @@ export function Navbar({
                 return (
                   <div
                     key={item.href}
-                    style={{ animationDelay: `${idx * 45}ms` }}
+                    style={{ animationDelay: `${idx * 22}ms` }}
                     className="drawer-item-enter w-full"
                   >
                     <div className="flex items-center justify-between w-full">
                       <a
                         href={item.href}
                         onClick={() => handleAnchorClick(item.href)}
-                        className={`font-modern tracking-[0.02em] py-1 inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-2 active:scale-[0.98] ${item.sizeClass} ${
+                        className={`font-editorial tracking-[0.02em] py-1 inline-flex items-center transition-all duration-200 hover:translate-x-2 active:scale-[0.98] ${item.sizeClass} ${
                           isCurrent
                             ? "text-[var(--accent)]"
                             : "text-[var(--text)] hover:text-[var(--accent)]"
                         }`}
                       >
-                        <span
-                          aria-hidden="true"
-                          className={`h-[2px] transition-all duration-200 bg-[var(--accent)] ${
-                            isCurrent ? "w-4" : "w-0"
-                          }`}
-                        />
                         <span>{item.label}</span>
                       </a>
 
@@ -421,7 +426,7 @@ export function Navbar({
                     </div>
 
                     {mobileServicesOpen && (
-                      <div className="w-full flex flex-col items-center justify-center gap-2 py-2.5 px-4 my-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/55 text-center">
+                      <div className="w-full flex flex-col items-start gap-1.5 pl-4 pt-1 pb-2 text-left">
                         {t.mobileSubItems.map((sub, subIdx) => (
                           <a
                             key={sub.label}
@@ -432,13 +437,10 @@ export function Navbar({
                               }
                               handleAnchorClick(sub.href);
                             }}
-                            style={{ animationDelay: `${(idx + subIdx) * 35}ms` }}
-                            className="drawer-item-enter font-modern font-medium text-base sm:text-lg tracking-normal text-[var(--muted)] hover:text-[var(--accent)] hover:scale-105 active:scale-[0.98] transition-all py-0.5 inline-flex items-center justify-center gap-2"
+                            style={{ animationDelay: `${80 + subIdx * 18}ms` }}
+                            className="drawer-item-enter font-modern font-semibold text-base sm:text-lg tracking-normal text-[var(--text)]/85 hover:text-[var(--accent)] hover:translate-x-1.5 active:scale-[0.98] transition-all py-0.5 block w-full text-left"
                           >
-                            <span className="text-[var(--accent)] text-sm" aria-hidden="true">
-                              ·
-                            </span>
-                            <span>{sub.label}</span>
+                            {sub.label}
                           </a>
                         ))}
                       </div>
@@ -452,19 +454,13 @@ export function Navbar({
                   key={item.href}
                   href={item.href}
                   onClick={() => handleAnchorClick(item.href)}
-                  style={{ animationDelay: `${idx * 45}ms` }}
-                  className={`drawer-item-enter font-modern tracking-[0.02em] py-1 w-full inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-2 active:scale-[0.98] ${item.sizeClass} ${
+                  style={{ animationDelay: `${idx * 22}ms` }}
+                  className={`drawer-item-enter font-editorial tracking-[0.02em] py-1 w-full inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-2 active:scale-[0.98] ${item.sizeClass} ${
                     isCurrent
                       ? "text-[var(--accent)]"
                       : "text-[var(--text)] hover:text-[var(--accent)]"
                   }`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`h-[2px] transition-all duration-200 bg-[var(--accent)] ${
-                      isCurrent ? "w-4" : "w-0"
-                    }`}
-                  />
                   {item.href === "#translator" && (
                     <Languages className="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
                   )}
@@ -481,12 +477,12 @@ export function Navbar({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="btn-mint wa-24h-pill min-h-[44px] px-5 py-2.5 inline-flex items-center gap-2 text-sm font-semibold active:scale-95"
+              className="btn-mint wa-24h-pill min-h-[44px] px-5 py-2.5 inline-flex items-center gap-2 text-sm font-editorial font-bold text-white active:scale-95"
             >
-              <span className="w-5 h-5 rounded-full bg-[#25D366] text-white inline-flex items-center justify-center shrink-0">
+              <span className="w-5 h-5 rounded-full bg-[#25D366] text-white ring-1 ring-white/55 inline-flex items-center justify-center shrink-0">
                 <WhatsAppIcon className="w-3.5 h-3.5" />
               </span>
-              <span>{t.available24h}</span>
+              <span className="text-white">{t.available24h}</span>
             </a>
           </div>
         </div>
