@@ -87,7 +87,7 @@ export function WorkSection({
             <p className="text-sm font-modern font-semibold text-[var(--accent)] mb-2">
               {t.kicker}
             </p>
-            <h2 className="font-editorial font-bold text-3xl sm:text-4xl lg:text-5xl leading-none tracking-tight text-[var(--text)]">
+            <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
               {t.heading}
             </h2>
           </div>

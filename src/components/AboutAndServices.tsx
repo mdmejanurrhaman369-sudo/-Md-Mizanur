@@ -42,10 +42,10 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
       <section id="about" className="pt-8 pb-4 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl reveal-item">
-            <h2 className="font-editorial font-bold text-4xl sm:text-5xl lg:text-[3.25rem] leading-none tracking-tight text-[var(--text)]">
+            <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
               {about.heading}
             </h2>
-            <p className="mt-3 font-modern text-base sm:text-lg lg:text-xl font-normal leading-relaxed text-[var(--muted)]">
+            <p className="mt-3 text-base sm:text-lg font-normal leading-relaxed text-[var(--muted)]">
               {about.lines[0]}
             </p>
           </div>
@@ -66,7 +66,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
                   {card.num}
                 </span>
                 <div>
-                  <h3 className="font-editorial font-bold text-lg sm:text-xl text-[var(--text)] tracking-tight">
+                  <h3 className="font-sub font-bold text-lg sm:text-xl text-[var(--text)] tracking-tight">
                     {card.title}
                   </h3>
                   <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
@@ -100,7 +100,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
 
         {/* Pricing Tiers */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-9 sm:mt-11">
-          <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[var(--text)] tracking-tight mb-5 reveal-item">
+          <h3 className="font-sub font-bold text-2xl sm:text-3xl text-[var(--text)] tracking-tight mb-5 reveal-item">
             {services.pricingTitle}
           </h3>
 

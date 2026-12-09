@@ -139,22 +139,22 @@ export function Navbar({
 
   const linkClass = (id: string) => {
     const isActive = activeSection === id || clickedHref === `#${id}`;
-    return `nav-link-fx font-editorial relative py-1.5 text-[13.5px] tracking-[0.02em] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
+    return `nav-link-fx font-nav-stylish relative py-1.5 text-[13px] tracking-[0.02em] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
       isActive
         ? "text-[#047857] dark:text-[#2fd6a1]"
         : "text-[#0a1f18]/85 hover:text-[#047857] dark:text-white/95 dark:hover:text-[#2fd6a1]"
     }`;
   };
 
-  // Mobile Menu sequence: Title Case (first letter capitalized), compact bold hierarchy, larger submenu items
+  // Mobile Menu sequence: compact smaller hierarchy, flush same-column alignment
   const mobileNavItems = [
-    { label: "Home", href: "#home", sizeClass: "text-[1.42rem] sm:text-[1.58rem] font-bold" },
-    { label: "Work", href: "#work", sizeClass: "text-[1.26rem] sm:text-[1.4rem] font-semibold" },
-    { label: "About", href: "#about", sizeClass: "text-[1.18rem] sm:text-[1.3rem] font-semibold" },
-    { label: "Process", href: "#process", sizeClass: "text-[1.12rem] sm:text-[1.24rem] font-semibold" },
-    { label: "Services", href: "#services", sizeClass: "text-[1.08rem] sm:text-[1.18rem] font-semibold", hasSub: true },
-    { label: "Contact", href: "#contact", sizeClass: "text-[1.02rem] sm:text-[1.12rem] font-semibold" },
-    { label: "Live Translator", href: "#translator", sizeClass: "text-[0.98rem] sm:text-[1.08rem] font-semibold" },
+    { label: "Home", href: "#home", sizeClass: "text-[1.0625rem] font-bold" },
+    { label: "Work", href: "#work", sizeClass: "text-[0.98rem] font-semibold" },
+    { label: "About", href: "#about", sizeClass: "text-[0.94rem] font-semibold" },
+    { label: "Process", href: "#process", sizeClass: "text-[0.92rem] font-semibold" },
+    { label: "Services", href: "#services", sizeClass: "text-[0.92rem] font-semibold", hasSub: true },
+    { label: "Contact", href: "#contact", sizeClass: "text-[0.9rem] font-semibold" },
+    { label: "Live Translator", href: "#translator", sizeClass: "text-[0.9rem] font-semibold" },
   ];
 
   return (
@@ -364,7 +364,7 @@ export function Navbar({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden min-[900px]:inline-flex items-center gap-2 h-10 px-4 text-xs sm:text-sm font-editorial font-bold text-white btn-mint wa-24h-pill whitespace-nowrap shrink-0 active:scale-95 group"
+                className="hidden min-[900px]:inline-flex items-center gap-2 h-10 px-4 text-xs sm:text-[13px] font-nav-stylish font-bold text-white btn-mint wa-24h-pill whitespace-nowrap shrink-0 active:scale-95 group"
               >
                 <span className="w-5 h-5 rounded-full bg-[#25D366] text-white ring-1 ring-white/55 inline-flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
                   <WhatsAppIcon className="w-3.5 h-3.5" />
@@ -400,7 +400,7 @@ export function Navbar({
                       <a
                         href={item.href}
                         onClick={() => handleAnchorClick(item.href)}
-                        className={`font-editorial tracking-[0.02em] py-1 inline-flex items-center transition-all duration-200 hover:translate-x-2 active:scale-[0.98] ${item.sizeClass} ${
+                        className={`font-sub tracking-[0.01em] py-0.5 inline-flex items-center transition-all duration-200 hover:translate-x-1.5 active:scale-[0.98] ${item.sizeClass} ${
                           isCurrent
                             ? "text-[var(--accent)]"
                             : "text-[var(--text)] hover:text-[var(--accent)]"
@@ -414,7 +414,7 @@ export function Navbar({
                         aria-expanded={mobileServicesOpen}
                         aria-label="Toggle service disciplines"
                         onClick={() => setMobileServicesOpen((s) => !s)}
-                        className="w-9 h-9 inline-flex items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--accent)] active:scale-95 transition-all cursor-pointer"
+                        className="w-8 h-8 inline-flex items-center justify-center rounded-xl text-[var(--muted)] hover:text-[var(--accent)] active:scale-95 transition-all cursor-pointer"
                       >
                         <ChevronDown
                           className={`w-4 h-4 transition-transform duration-200 ${
@@ -426,7 +426,7 @@ export function Navbar({
                     </div>
 
                     {mobileServicesOpen && (
-                      <div className="w-full flex flex-col items-start gap-1.5 pl-4 pt-1 pb-2 text-left">
+                      <div className="w-full flex flex-col items-start gap-1 pt-0.5 pb-1.5 text-left">
                         {t.mobileSubItems.map((sub, subIdx) => (
                           <a
                             key={sub.label}
@@ -438,7 +438,7 @@ export function Navbar({
                               handleAnchorClick(sub.href);
                             }}
                             style={{ animationDelay: `${80 + subIdx * 18}ms` }}
-                            className="drawer-item-enter font-modern font-semibold text-base sm:text-lg tracking-normal text-[var(--text)]/85 hover:text-[var(--accent)] hover:translate-x-1.5 active:scale-[0.98] transition-all py-0.5 block w-full text-left"
+                            className="drawer-item-enter font-modern font-medium text-[13.5px] leading-snug tracking-normal text-[var(--text)]/85 hover:text-[var(--accent)] hover:translate-x-1.5 active:scale-[0.98] transition-all py-0.5 block w-full text-left"
                           >
                             {sub.label}
                           </a>
@@ -455,14 +455,14 @@ export function Navbar({
                   href={item.href}
                   onClick={() => handleAnchorClick(item.href)}
                   style={{ animationDelay: `${idx * 22}ms` }}
-                  className={`drawer-item-enter font-editorial tracking-[0.02em] py-1 w-full inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-2 active:scale-[0.98] ${item.sizeClass} ${
+                  className={`drawer-item-enter font-sub tracking-[0.01em] py-0.5 w-full inline-flex items-center gap-2 transition-all duration-200 hover:translate-x-1.5 active:scale-[0.98] ${item.sizeClass} ${
                     isCurrent
                       ? "text-[var(--accent)]"
                       : "text-[var(--text)] hover:text-[var(--accent)]"
                   }`}
                 >
                   {item.href === "#translator" && (
-                    <Languages className="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                    <Languages className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
                   )}
                   <span>{item.label}</span>
                 </a>
@@ -471,13 +471,13 @@ export function Navbar({
           </nav>
 
           {/* Bottom Drawer Action: WhatsApp 24 Hours Available */}
-          <div className="pt-6 mt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
+          <div className="pt-5 mt-5 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="btn-mint wa-24h-pill min-h-[44px] px-5 py-2.5 inline-flex items-center gap-2 text-sm font-editorial font-bold text-white active:scale-95"
+              className="btn-mint wa-24h-pill min-h-[42px] px-4 py-2 inline-flex items-center gap-2 text-xs sm:text-sm font-nav-stylish font-bold text-white active:scale-95"
             >
               <span className="w-5 h-5 rounded-full bg-[#25D366] text-white ring-1 ring-white/55 inline-flex items-center justify-center shrink-0">
                 <WhatsAppIcon className="w-3.5 h-3.5" />

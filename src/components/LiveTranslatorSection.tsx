@@ -27,7 +27,7 @@ type SessionStatus = "idle" | "connecting" | "active" | "error";
 
 export function LiveTranslatorSection({ lang }: LiveTranslatorSectionProps) {
   const t = DICTIONARY[lang].translator;
-  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-editorial font-bold tracking-tight";
+  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-sub font-bold tracking-tight";
 
   const [targetLang, setTargetLang] = useState("bn");
   const [voiceName, setVoiceName] = useState("mirror");
@@ -315,7 +315,7 @@ export function LiveTranslatorSection({ lang }: LiveTranslatorSectionProps) {
                 {t.kicker}
               </p>
               <h2
-                className={`${headingFont} text-4xl sm:text-5xl leading-none text-[var(--text)] flex items-center gap-3`}
+                className={`${headingFont} text-3xl sm:text-4xl leading-none text-[var(--text)] flex items-center gap-3`}
               >
                 <Languages className="w-8 h-8 text-[var(--accent)] shrink-0" aria-hidden="true" />
                 <span>{t.heading}</span>

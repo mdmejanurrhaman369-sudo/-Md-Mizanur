@@ -20,7 +20,7 @@ const STEP_ICONS = [Compass, PenTool, Code2, Rocket];
 export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
   const process = DICTIONARY[lang].process;
   const testimonials = DICTIONARY[lang].testimonials;
-  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-editorial font-bold tracking-tight";
+  const headingFont = lang === "bn" ? "font-bn font-bold" : "font-sub font-bold tracking-tight";
   const subFont = lang === "bn" ? "font-bn font-semibold" : "font-sub font-bold";
 
   // Vertical progress fill tied to scroll inside #process
@@ -74,7 +74,7 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
             <p className="text-sm font-semibold text-[var(--accent)] mb-2">
               {process.kicker}
             </p>
-            <h2 className={`${headingFont} text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--text)]`}>
+            <h2 className={`${headingFont} text-3xl sm:text-4xl leading-none text-[var(--text)]`}>
               {process.heading}
             </h2>
           </div>
@@ -128,7 +128,7 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
             <p className="text-sm font-semibold text-[var(--accent)] mb-2">
               {testimonials.kicker}
             </p>
-            <h2 className={`${headingFont} text-4xl sm:text-5xl leading-none text-[var(--text)]`}>
+            <h2 className={`${headingFont} text-3xl sm:text-4xl leading-none text-[var(--text)]`}>
               {testimonials.heading}
             </h2>
           </div>

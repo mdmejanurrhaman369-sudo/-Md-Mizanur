@@ -66,6 +66,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
   const outerTrackRef = useRef<SVGSVGElement>(null);
   const innerLineRef = useRef<SVGSVGElement>(null);
   const faceEffectRef = useRef<HTMLDivElement>(null);
+  const orbitingLightRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<Array<HTMLDivElement | null>>([null, null, null, null, null, null]);
   const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const letterDistancesRef = useRef<number[]>([]);
@@ -184,10 +185,19 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
       }
 
       if (faceEffectRef.current) {
-        const lx = 50 + 12 * Math.cos(upperAngleRad);
-        const ly = 16 + 6 * Math.sin(upperAngleRad);
+        const lx = 50 + 18 * Math.cos(upperAngleRad);
+        const ly = 20 + 10 * Math.sin(upperAngleRad);
         faceEffectRef.current.style.setProperty("--lx", `${lx.toFixed(1)}%`);
         faceEffectRef.current.style.setProperty("--ly", `${ly.toFixed(1)}%`);
+      }
+
+      if (orbitingLightRef.current) {
+        const bx = 50 + 32 * Math.cos(upperAngleRad);
+        const by = 40 + 22 * Math.sin(upperAngleRad);
+        const cycleWave = 0.22 + 0.14 * (0.5 + 0.5 * Math.sin(elapsedSec * 1.9));
+        orbitingLightRef.current.style.setProperty("--bx", `${bx.toFixed(1)}%`);
+        orbitingLightRef.current.style.setProperty("--by", `${by.toFixed(1)}%`);
+        orbitingLightRef.current.style.opacity = `${cycleWave.toFixed(3)}`;
       }
 
       return aperture.orbitDeltaDeg;
@@ -372,7 +382,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
             <div className="mt-6 sm:mt-8 flex flex-nowrap items-center gap-2 sm:gap-3.5 w-full min-[900px]:w-auto">
               <a
                 href="#work"
-                className="btn-mint font-editorial flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-3 sm:px-7 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[13px] min-[375px]:text-sm sm:text-base font-bold text-white whitespace-nowrap active:scale-95"
+                className="btn-mint font-sub flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-3 sm:px-7 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[13px] min-[375px]:text-sm sm:text-base font-semibold text-white whitespace-nowrap active:scale-95"
               >
                 <span className="text-white">{t.viewWork}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-white" aria-hidden="true" />
@@ -382,7 +392,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline-mint font-editorial wa-24h-pill flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-5 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[12px] min-[375px]:text-[13px] sm:text-base font-semibold whitespace-nowrap active:scale-95 group"
+                className="btn-outline-mint font-nav-stylish wa-24h-pill flex-1 min-[900px]:flex-none min-h-[44px] sm:min-h-[48px] px-2.5 sm:px-5 py-2.5 sm:py-3 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[12px] min-[375px]:text-[13px] sm:text-[15px] font-semibold whitespace-nowrap active:scale-95 group"
               >
                 <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#25D366] text-white inline-flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
                   <WhatsAppIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -471,56 +481,17 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                     </svg>
                   </div>
 
-                  {/* Triangular overhead spotlight beam: two crisp rays converge to one narrow apex above and widen to ~1 inch at the head */}
-                  <svg
-                    viewBox="0 0 200 200"
-                    data-testid="hero-triangle-beam"
+                  {/* Soft ambient light moving gently with the active incoming orbit badge (zero hard beams) */}
+                  <div
+                    ref={orbitingLightRef}
+                    data-testid="hero-moving-light"
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 w-full h-full z-[2] overflow-visible"
-                  >
-                    <defs>
-                      <linearGradient id="hero-triangle-fill" x1="50%" y1="3%" x2="50%" y2="82%">
-                        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.46" />
-                        <stop offset="30%" stopColor="var(--accent)" stopOpacity="0.26" />
-                        <stop offset="58%" stopColor="var(--accent)" stopOpacity="0.14" />
-                        <stop offset="85%" stopColor="var(--accent)" stopOpacity="0.03" />
-                        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="hero-triangle-core" x1="50%" y1="3%" x2="50%" y2="74%">
-                        <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.38" />
-                        <stop offset="48%" stopColor="var(--accent)" stopOpacity="0.16" />
-                        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="hero-triangle-edge" x1="50%" y1="3%" x2="50%" y2="70%">
-                        <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.6" />
-                        <stop offset="48%" stopColor="var(--accent)" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    {/* Main widening focus triangle (~1 inch wide at head) */}
-                    <polygon points="100,4 64.5,152 135.5,152" fill="url(#hero-triangle-fill)" />
-                    {/* Brighter inner optical beam */}
-                    <polygon points="100,4 83,134 117,134" fill="url(#hero-triangle-core)" />
-                    {/* Left & right converging focus edge rays meeting at one pointed apex */}
-                    <line
-                      x1="100"
-                      y1="4"
-                      x2="70"
-                      y2="130"
-                      stroke="url(#hero-triangle-edge)"
-                      strokeWidth="0.9"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="100"
-                      y1="4"
-                      x2="130"
-                      y2="130"
-                      stroke="url(#hero-triangle-edge)"
-                      strokeWidth="0.9"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                    className="pointer-events-none absolute -inset-6 z-[2] rounded-full blur-xl opacity-25 transition-opacity duration-300"
+                    style={{
+                      background:
+                        "radial-gradient(circle 42% at var(--bx, 50%) var(--by, 24%), rgba(167, 243, 208, 0.55) 0%, rgba(47, 214, 161, 0.24) 44%, transparent 74%)",
+                    }}
+                  />
 
                   {/* z-[10] 6 Solid Crisp Upright Orbit Badges (5 Visible Outside + 1 Hidden Behind Solid Chest at 90°) */}
                   {activeQueueIndices.map((queueIdx, slotIndex) => {

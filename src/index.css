@@ -22,11 +22,12 @@
   --gutter-bg: #030506;
   --shadow-card: 0 20px 50px rgba(2, 10, 8, 0.45);
   --font-display: "Barlow Condensed", "Bebas Neue", "Hind Siliguri", sans-serif;
-  --font-sub: "Syne", "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
-  --font-editorial: "Syne", "Plus Jakarta Sans", sans-serif;
-  --font-modern: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
-  --font-body: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
-  --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  --font-sub: "Space Grotesk", "Inter", "Hind Siliguri", sans-serif;
+  --font-editorial: "Space Grotesk", "Inter", "Hind Siliguri", sans-serif;
+  --font-modern: "Inter", "Hind Siliguri", sans-serif;
+  --font-nav: "Syne", "Space Grotesk", sans-serif;
+  --font-body: "Inter", "Hind Siliguri", sans-serif;
+  --font-bn: "Hind Siliguri", "Inter", sans-serif;
 }
 
 [data-theme="light"] {
@@ -114,6 +115,10 @@ html[lang="bn"] body {
 
 .font-modern {
   font-family: var(--font-modern);
+}
+
+.font-nav-stylish {
+  font-family: var(--font-nav);
 }
 
 /* Accessible visible focus styles in both dark & light themes */
