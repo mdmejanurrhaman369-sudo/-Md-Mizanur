@@ -21,7 +21,7 @@
   --btn-text: #041711;
   --gutter-bg: #030506;
   --shadow-card: 0 20px 50px rgba(2, 10, 8, 0.45);
-  --font-display: "Bebas Neue", "Hind Siliguri", sans-serif;
+  --font-display: "Barlow Condensed", "Bebas Neue", "Hind Siliguri", sans-serif;
   --font-sub: "Oswald", "Hind Siliguri", sans-serif;
   --font-editorial: "Syne", "Space Grotesk", sans-serif;
   --font-modern: "Space Grotesk", "Inter", sans-serif;
@@ -30,7 +30,7 @@
 }
 
 [data-theme="light"] {
-  --bg: #eafbf3;
+  --bg: #f2fbf7;
   --bg-deep: #dcf4e9;
   --surface: #ffffff;
   --surface-elevated: #f6fdf9;
@@ -54,6 +54,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  background-color: var(--bg);
 }
 
 body {
@@ -64,6 +65,13 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color 300ms ease, color 300ms ease;
+}
+
+@media (max-width: 1280px) {
+  html,
+  body {
+    background-color: var(--bg);
+  }
 }
 
 .site-shell {
@@ -278,6 +286,10 @@ html[lang="bn"] body {
   animation: letterReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.drawer-item-enter {
+  animation: letterReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Scroll reveal helper classes */
 .reveal-item {
   opacity: 0;
@@ -444,6 +456,41 @@ html[lang="bn"] body {
   animation: testimonialProgress 4500ms linear both;
 }
 
+/* Smooth WhatsApp 24h status shimmer/pulse badge */
+@keyframes whatsapp24hGlow {
+  0%,
+  100% {
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.22);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.42);
+  }
+}
+
+.wa-24h-pill {
+  animation: whatsapp24hGlow 2.8s ease-in-out infinite;
+}
+
+/* Nav link animated underline on hover & click */
+.nav-link-fx::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-fx:hover::after,
+.nav-link-fx[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -451,6 +498,7 @@ html[lang="bn"] body {
   }
   .marquee-track,
   .wa-pulse-ring,
+  .wa-24h-pill,
   .typing-caret,
   .hero-letter,
   .orbit-ring,

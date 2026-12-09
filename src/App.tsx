@@ -33,7 +33,7 @@ export default function App() {
     visible: false,
   });
 
-  // Sync theme to documentElement & localStorage
+  // Sync theme to documentElement, localStorage & mobile browser status-bar theme-color
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", theme);
@@ -41,6 +41,10 @@ export default function App() {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0b1f1a" : "#f2fbf7");
     }
     try {
       window.localStorage.setItem("mdmejan-theme-v2", theme);
@@ -165,6 +169,36 @@ export default function App() {
               left: cursorPos.x,
               top: cursorPos.y,
               background: "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
+            }}
+          />
+        </div>
+      )}
+
+      {/* Soft Circular Water Ripple Traveling From Behind Portrait Head Across Hero & Scroll */}
+      {!reducedMotion && (
+        <div
+          aria-hidden="true"
+          data-testid="water-ripple-layer"
+          className="pointer-events-none absolute inset-0 z-[12] overflow-hidden"
+        >
+          <div
+            className="absolute rounded-full will-change-transform"
+            style={{
+              left: "var(--ripple-cx, 72%)",
+              top: "var(--ripple-cy, 260px)",
+              width: "calc(var(--ripple-r, 0px) * 2)",
+              height: "calc(var(--ripple-r, 0px) * 2)",
+              opacity: "var(--ripple-op, 0)",
+              transform: "translate(-50%, -50%)",
+              background:
+                theme === "dark"
+                  ? "radial-gradient(circle closest-side, transparent 0%, transparent calc(100% - 88px), rgba(10, 48, 36, 0.24) calc(100% - 62px), rgba(47, 214, 161, 0.22) calc(100% - 34px), rgba(167, 255, 226, 0.34) calc(100% - 16px), rgba(47, 214, 161, 0.12) calc(100% - 4px), transparent 100%)"
+                  : "radial-gradient(circle closest-side, transparent 0%, transparent calc(100% - 88px), rgba(47, 214, 161, 0.06) calc(100% - 62px), rgba(0, 176, 116, 0.13) calc(100% - 34px), rgba(0, 160, 106, 0.19) calc(100% - 16px), rgba(47, 214, 161, 0.08) calc(100% - 4px), transparent 100%)",
+              backdropFilter: "brightness(1.05) contrast(1.02)",
+              WebkitMaskImage:
+                "radial-gradient(circle closest-side, transparent 0%, transparent calc(100% - 90px), rgba(0,0,0,0.45) calc(100% - 54px), #000 calc(100% - 18px), transparent 100%)",
+              maskImage:
+                "radial-gradient(circle closest-side, transparent 0%, transparent calc(100% - 90px), rgba(0,0,0,0.45) calc(100% - 54px), #000 calc(100% - 18px), transparent 100%)",
             }}
           />
         </div>

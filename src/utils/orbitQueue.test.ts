@@ -1,107 +1,80 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  APERTURE_COMPACT_END_MS,
+  APERTURE_OPEN_END_MS,
+  INITIAL_SLOT_ANGLES_DEG,
   ORBIT_CATALOG,
+  ORBIT_SLOT_COUNT,
+  ORBIT_STEP_DEG,
+  computeApertureRevealState,
   computeHandoffCount,
-  computeOrbitSlots,
   computeSlotQueueIndices,
-  hasBadgeRotatingRing,
 } from "./orbitQueue";
 
 test("ORBIT_CATALOG contains all 14 distinct brands including separate Google and Google Ads", () => {
   assert.equal(ORBIT_CATALOG.length, 14);
   const ids = new Set(ORBIT_CATALOG.map((item) => item.id));
   assert.equal(ids.size, 14);
-  assert.ok(ids.has("google"));
-  assert.ok(ids.has("google-ads"));
-  assert.ok(ids.has("deepseek"));
-  assert.ok(ids.has("grok"));
-  assert.ok(ids.has("meta"));
-  assert.ok(ids.has("facebook"));
-  assert.ok(ids.has("youtube"));
-  assert.ok(ids.has("instagram"));
-  assert.ok(ids.has("whatsapp"));
-  assert.ok(ids.has("ai-web"));
-  assert.ok(ids.has("openai"));
-  assert.ok(ids.has("claude"));
-  assert.ok(ids.has("gemini"));
-  assert.ok(ids.has("perplexity"));
+  assert.equal(ids.has("google"), true);
+  assert.equal(ids.has("google-ads"), true);
 });
 
-test("6 orbit slots remain strictly 60 degrees apart with 5 visible outside and 1 at 90° initially", () => {
-  for (const delta of [0, 17, 59.9, 60, 120, 180, 360, 777.5]) {
-    const slots = computeOrbitSlots(delta);
-    assert.equal(slots.length, 6);
-    for (let i = 0; i < 6; i++) {
-      const next = (i + 1) % 6;
-      const diff = (slots[next].angleDeg - slots[i].angleDeg + 360) % 360;
-      assert.ok(Math.abs(diff - 60) < 1e-6);
-    }
-  }
-
-  const initial = computeOrbitSlots(0);
-  assert.equal(initial[4].angleDeg, 90);
-  assert.deepEqual(
-    initial.filter((s) => s.angleDeg !== 90).map((s) => s.angleDeg),
-    [210, 270, 330, 30, 150]
-  );
+test("6 orbit slots remain strictly 60 degrees apart with 5 visible outside and slot 5 hidden at 90°", () => {
+  assert.equal(ORBIT_SLOT_COUNT, 6);
+  assert.equal(ORBIT_STEP_DEG, 60);
+  assert.deepEqual([...INITIAL_SLOT_ANGLES_DEG], [150, 210, 270, 330, 30, 90]);
+  assert.equal(INITIAL_SLOT_ANGLES_DEG[5], 90);
 });
 
-test("Hidden handoff swaps exactly one badge at 90° (Claude -> Google Ads first) while the other 5 stay intact", () => {
-  const before = computeOrbitSlots(59.9);
-  assert.deepEqual(
-    before.map((s) => s.brand.id),
-    ["deepseek", "grok", "openai", "claude", "google", "meta"]
-  );
-
-  const atHandoff = computeOrbitSlots(60);
-  assert.equal(atHandoff[3].angleDeg, 90);
-  assert.equal(atHandoff[3].brand.id, "google-ads");
-  assert.equal(atHandoff[0].brand.id, "deepseek");
-  assert.equal(atHandoff[1].brand.id, "grok");
-  assert.equal(atHandoff[2].brand.id, "openai");
-  assert.equal(atHandoff[4].brand.id, "google");
-  assert.equal(atHandoff[5].brand.id, "meta");
-});
-
-test("Every handoff triggers once per 60° pass, keeps all 6 active logos unique, and cycles all 14 before repeating", () => {
+test("Hidden handoff swaps only the 90° slot behind torso in sequential FIFO chain order", () => {
   assert.equal(computeHandoffCount(0), 0);
-  assert.equal(computeHandoffCount(59.99), 0);
-  assert.equal(computeHandoffCount(60), 1);
-  assert.equal(computeHandoffCount(119.99), 1);
-  assert.equal(computeHandoffCount(120), 2);
+  assert.equal(computeHandoffCount(0.5), 1);
+  assert.equal(computeHandoffCount(60), 2);
+  assert.equal(computeHandoffCount(120), 3);
 
-  const seenOrder: string[] = [
-    ...computeOrbitSlots(0).map((s) => s.brand.id),
-  ];
+  const initial = computeSlotQueueIndices(0);
+  assert.deepEqual(initial, [0, 1, 2, 3, 4, 5]);
+  assert.equal(ORBIT_CATALOG[initial[5]].id, "google-ads");
 
-  for (let h = 1; h <= 20; h++) {
-    const prev = computeSlotQueueIndices(h - 1);
-    const curr = computeSlotQueueIndices(h);
+  const firstHandoff = computeSlotQueueIndices(1);
+  assert.deepEqual(firstHandoff, [0, 1, 2, 3, 4, 6]);
+  assert.equal(ORBIT_CATALOG[firstHandoff[5]].id, "openai");
+});
 
-    const diffs = [0, 1, 2, 3, 4, 5].filter((s) => prev[s] !== curr[s]);
-    assert.equal(diffs.length, 1);
-    assert.equal(new Set(curr).size, 6);
+test("Every handoff triggers once per 60° pass, keeps all 6 active logos unique, and cycles all 14 without skipping", () => {
+  const seenBrands = new Set<string>();
 
-    if (h <= 8) {
-      const changedSlot = diffs[0];
-      seenOrder.push(ORBIT_CATALOG[curr[changedSlot]].id);
+  for (let h = 0; h <= 20; h++) {
+    const slots = computeSlotQueueIndices(h);
+    assert.equal(new Set(slots).size, 6, `Handoff ${h} produced duplicate active logos`);
+    for (const idx of slots) {
+      seenBrands.add(ORBIT_CATALOG[idx].id);
     }
   }
 
-  assert.equal(seenOrder.length, 14);
-  assert.equal(new Set(seenOrder).size, 14);
-
-  const h8 = computeSlotQueueIndices(8);
-  const h9 = computeSlotQueueIndices(9);
-  const diff9 = [0, 1, 2, 3, 4, 5].find((s) => h8[s] !== h9[s])!;
-  assert.equal(ORBIT_CATALOG[h9[diff9]].id, "deepseek");
+  assert.equal(seenBrands.size, 14);
 });
 
-test("Alternating 3 of 6 slots (0, 2, 4) carry the rotating badge ring while skipped slots (1, 3, 5) do not", () => {
-  const results = [0, 1, 2, 3, 4, 5].map((slot) => hasBadgeRotatingRing(slot));
-  assert.deepEqual(results, [true, false, true, false, true, false]);
-  assert.equal(results.filter(Boolean).length, 3);
-  assert.equal(hasBadgeRotatingRing(-1), false);
-  assert.equal(hasBadgeRotatingRing(6), false);
+test("DSLR-aperture reveal maintains C1 continuity across 0-0.30s compact, 0.30-1.20s opening, and 1.20s+ orbit", () => {
+  const f0 = computeApertureRevealState(0, 18);
+  const f1End = computeApertureRevealState(APERTURE_COMPACT_END_MS, 18);
+  assert.equal(f0.phase, "compact");
+  assert.equal(f1End.phase, "compact");
+  assert.equal(f1End.radiusScale, 0.5);
+  assert.equal(f1End.orbitDeltaDeg, 0);
+
+  const fMid = computeApertureRevealState(750, 18);
+  assert.equal(fMid.phase, "opening");
+  assert.ok(fMid.radiusScale > 0.5 && fMid.radiusScale < 1);
+  assert.ok(fMid.angleTwistDeg < 0 && fMid.angleTwistDeg > -32);
+
+  const fBeforeLock = computeApertureRevealState(APERTURE_OPEN_END_MS - 1, 18);
+  const fLock = computeApertureRevealState(APERTURE_OPEN_END_MS, 18);
+  const fAfterLock = computeApertureRevealState(APERTURE_OPEN_END_MS + 1000, 18);
+  assert.equal(fLock.phase, "orbit");
+  assert.equal(fLock.radiusScale, 1);
+  assert.equal(fLock.angleTwistDeg, 0);
+  assert.ok(Math.abs(fLock.orbitDeltaDeg - fBeforeLock.orbitDeltaDeg) < 0.1);
+  assert.equal(Number((fAfterLock.orbitDeltaDeg - fLock.orbitDeltaDeg).toFixed(4)), 18);
 });

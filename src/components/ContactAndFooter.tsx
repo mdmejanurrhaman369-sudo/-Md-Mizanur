@@ -7,10 +7,9 @@ import {
   Send,
   Github,
   Linkedin,
-  Dribbble,
   ArrowUpRight,
 } from "lucide-react";
-import { WhatsAppIcon } from "./BrandIcons";
+import { GoogleIcon, WhatsAppIcon } from "./BrandIcons";
 import { CustomSelect } from "./CustomSelect";
 import { BrandMark } from "./BrandMark";
 import { BRAND_CONFIG, DICTIONARY, type Language } from "../data/portfolioData";
@@ -331,7 +330,7 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
     { label: nav.services, href: "#services" },
     { label: nav.work, href: "#work" },
     { label: nav.process, href: "#process" },
-    { label: dict.hero.liveVoiceBtn, href: "#translator" },
+    { label: nav.liveTranslator, href: "#translator" },
     { label: nav.contact, href: "#contact" },
   ];
 
@@ -434,43 +433,48 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
                   Founder · Fayex Digital Solutions. Crafting fast interfaces, AI web apps &amp; scalable SaaS.
                 </p>
 
-                <div className="flex items-center gap-2.5 pt-1">
+                <div className="flex items-center gap-3 pt-1">
+                  {/* WhatsApp: green badge with white mark (active link) */}
                   <a
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={nav.whatsapp}
-                    className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)]/75 inline-flex items-center justify-center text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition-all"
+                    className="w-11 h-11 rounded-xl bg-[#25D366] text-white shadow-md inline-flex items-center justify-center hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all"
                   >
-                    <WhatsAppIcon className="w-4 h-4" />
+                    <WhatsAppIcon className="w-5 h-5" />
                   </a>
-                  <a
-                    href={BRAND_CONFIG.socials.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)]/75 inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition-all"
-                  >
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                  </a>
+
+                  {/* LinkedIn: blue icon linked to supplied profile */}
                   <a
                     href={BRAND_CONFIG.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)]/75 inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition-all"
+                    className="w-11 h-11 rounded-xl bg-[#0A66C2] text-white shadow-md inline-flex items-center justify-center hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all"
                   >
-                    <Linkedin className="w-4 h-4" aria-hidden="true" />
+                    <Linkedin className="w-5 h-5" aria-hidden="true" />
                   </a>
-                  <a
-                    href={BRAND_CONFIG.socials.dribbble}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Dribbble"
-                    className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)]/75 inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition-all"
+
+                  {/* Multicolor Google G (inactive placeholder badge ready for URL) */}
+                  <span
+                    role="img"
+                    aria-label="Google (URL pending)"
+                    title="Google"
+                    className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] shadow-sm inline-flex items-center justify-center opacity-90 select-none"
                   >
-                    <Dribbble className="w-4 h-4" aria-hidden="true" />
-                  </a>
+                    <GoogleIcon className="w-5 h-5" />
+                  </span>
+
+                  {/* White GitHub mark on charcoal (inactive placeholder badge ready for URL) */}
+                  <span
+                    role="img"
+                    aria-label="GitHub (URL pending)"
+                    title="GitHub"
+                    className="w-11 h-11 rounded-xl bg-[#24292F] text-white border border-white/15 shadow-sm inline-flex items-center justify-center opacity-90 select-none"
+                  >
+                    <Github className="w-5 h-5" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
 
@@ -578,36 +582,6 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
           </div>
         </div>
       </footer>
-
-      {/* ================================================================
-          FLOATING WHATSAPP BUTTON (Contained inside the 1280px shell edge)
-          ================================================================ */}
-      <div
-        className="fixed bottom-5 z-40 group"
-        style={{ right: "max(1.25rem, calc((100vw - 1280px) / 2 + 1.25rem))" }}
-      >
-        <span
-          role="tooltip"
-          className="pointer-events-none absolute right-16 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text)] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
-        >
-          {f.tooltipWhatsapp}
-        </span>
-
-        <span
-          aria-hidden="true"
-          className="wa-pulse-ring absolute inset-0 rounded-full bg-[var(--accent)]"
-        />
-
-        <a
-          href={whatsappDirectUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={f.tooltipWhatsapp}
-          className="relative w-13 h-13 rounded-full btn-mint inline-flex items-center justify-center shadow-xl active:scale-95"
-        >
-          <WhatsAppIcon className="w-6 h-6" />
-        </a>
-      </div>
     </>
   );
 }

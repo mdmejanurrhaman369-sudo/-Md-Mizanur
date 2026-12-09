@@ -27,8 +27,8 @@ export const BRAND_CONFIG = {
   },
   // REPLACE: Logo path (/assets/logo.png if you add a raster logo file)
   logoPath: "/assets/logo.png",
-  // Profile photo provided by user (full standing transparent PNG cutout)
-  photoPath: "/assets/aistudio/image_a866d184.png",
+  // Profile photo provided by user (black-jacket Fayex portrait cutout)
+  photoPath: "/assets/aistudio/image_9cd26fe5.png",
   roles: {
     en: [
       "Entrepreneur",
@@ -39,9 +39,9 @@ export const BRAND_CONFIG = {
     bn: ["উদ্যোক্তা", "স্টার্টআপ নির্মাতা", "প্রতিষ্ঠাতা · ফায়েক্স", "এআই ও স্যাস আর্কিটেক্ট"],
   },
   socials: {
-    github: "https://github.com/",
-    linkedin: "https://linkedin.com/",
-    dribbble: "https://dribbble.com/",
+    github: "",
+    google: "",
+    linkedin: "https://in.linkedin.com/in/sk-md-mizanur-rahaman",
   },
 };
 
@@ -298,12 +298,22 @@ export const DICTIONARY = {
       work: "Work",
       process: "Process",
       contact: "Contact",
+      liveTranslator: "Live Translator",
       whatsapp: "WhatsApp",
+      available24h: "24/7 Available",
+      available24hShort: "24/7",
       servicesMenu: [
         { label: "UI/UX Design", desc: "High-contrast product interfaces", href: "#services" },
         { label: "Web App", desc: "Fast full-stack React systems", href: "#services" },
         { label: "Landing Page", desc: "Conversion-focused launches", href: "#services" },
         { label: "SaaS Platform", desc: "Scalable multi-tenant software", href: "#services" },
+      ],
+      mobileSubItems: [
+        { label: "Marketing", href: "#services" },
+        { label: "Video Editing", href: "#services" },
+        { label: "Development", href: "#services" },
+        { label: "AI Automation", href: "#services" },
+        { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
         { label: "All", value: "all" as ProjectCategory },
@@ -319,7 +329,7 @@ export const DICTIONARY = {
       intro: "Designing next-gen interfaces, AI web apps, and scalable SaaS.",
       hireMe: "Build Together",
       viewWork: "View Work",
-      liveVoiceBtn: "Live Translate",
+      liveVoiceBtn: "24/7 Available",
       hireMessage: "Hi MD Mejan, I would like to discuss building a new app or business venture.",
       portraitAlt: "Portrait of MD Mejan (SK MD Mizanur Rahaman)",
       orbitAria: "Rotating AI ecosystem logos",
@@ -569,12 +579,22 @@ export const DICTIONARY = {
       work: "প্রজেক্ট",
       process: "কর্মপদ্ধতি",
       contact: "যোগাযোগ",
+      liveTranslator: "লাইভ ট্রান্সলেটর",
       whatsapp: "হোয়াটসঅ্যাপ",
+      available24h: "২৪ ঘণ্টা অ্যাভেলেবেল",
+      available24hShort: "২৪ ঘণ্টা",
       servicesMenu: [
         { label: "ইউআই/ইউএক্স ডিজাইন", desc: "আধুনিক ও আকর্ষণীয় ইন্টারফেস", href: "#services" },
         { label: "ওয়েব অ্যাপ", desc: "দ্রুত ও নির্ভরযোগ্য ওয়েব সিস্টেম", href: "#services" },
         { label: "ল্যান্ডিং পেজ", desc: "বেশি কনভার্সন ও সেলস ফোকাসড", href: "#services" },
         { label: "স্যাস প্ল্যাটফর্ম", desc: "পূর্ণাঙ্গ সাবস্ক্রিপশন সফটওয়্যার", href: "#services" },
+      ],
+      mobileSubItems: [
+        { label: "Marketing", href: "#services" },
+        { label: "Video Editing", href: "#services" },
+        { label: "Development", href: "#services" },
+        { label: "AI Automation", href: "#services" },
+        { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
         { label: "সবগুলো", value: "all" as ProjectCategory },
@@ -588,7 +608,7 @@ export const DICTIONARY = {
       intro: "আধুনিক ইউআই, দ্রুতগতির ওয়েব অ্যাপ ও স্কেলেবল স্যাস নির্মাতা।",
       hireMe: "কাজ শুরু করুন",
       viewWork: "প্রজেক্ট দেখুন",
-      liveVoiceBtn: "লাইভ অনুবাদ",
+      liveVoiceBtn: "২৪ ঘণ্টা অ্যাভেলেবেল",
       hireMessage: "হ্যালো এমডি মেজান, আমি একটি নতুন প্রজেক্ট নিয়ে কথা বলতে চাই।",
       portraitAlt: "এমডি মেজান (শেখ মোহাম্মদ মিজানুর রহমান)-এর প্রতিকৃতি",
       orbitAria: "সোশ্যাল মিডিয়া ও ডিজিটাল গ্রোথ প্ল্যাটফর্ম",
