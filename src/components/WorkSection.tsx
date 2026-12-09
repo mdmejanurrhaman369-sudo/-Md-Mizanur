@@ -80,9 +80,9 @@ export function WorkSection({
   }, [selectedProject, htmlModalOpen]);
 
   return (
-    <section id="work" className="py-10 sm:py-14 lg:py-16">
+    <section id="work" className="pt-5 pb-6 sm:pt-7 sm:pb-8 lg:pt-8 lg:pb-9">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col min-[900px]:flex-row min-[900px]:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col min-[900px]:flex-row min-[900px]:items-end justify-between gap-6 mb-6">
           <div className="reveal-item">
             <p className="text-sm font-modern font-semibold text-[var(--accent)] mb-2">
               {t.kicker}

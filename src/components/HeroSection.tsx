@@ -299,7 +299,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
     <section
       ref={heroSectionRef}
       id="home"
-      className="relative pt-28 pb-6 min-[375px]:pt-28 sm:pt-32 min-[900px]:pt-28 sm:pb-8 lg:pt-28 lg:pb-10 overflow-x-clip"
+      className="relative pt-28 pb-1 min-[375px]:pt-28 sm:pt-32 min-[900px]:pt-28 sm:pb-2 lg:pt-28 lg:pb-3 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 sm:gap-8 items-center">
@@ -408,15 +408,15 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
               onClick={() => {
                 if (!reducedMotion) setRippleReplayTick((n) => n + 1);
               }}
-              className="relative flex items-end justify-center w-[288px] h-[340px] min-[375px]:w-[358px] min-[375px]:h-[428px] sm:w-[464px] sm:h-[556px] lg:w-[526px] lg:h-[632px] cursor-pointer"
+              className="relative flex items-end justify-center w-[288px] h-[312px] min-[375px]:w-[358px] min-[375px]:h-[388px] sm:w-[464px] sm:h-[496px] lg:w-[526px] lg:h-[560px] cursor-pointer"
             >
               {/* Layer 0 (z-[5], BACKMOST): Soft Feathered Studio Back Halo */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-16 sm:-inset-24 z-[5]"
+                className="pointer-events-none absolute -inset-14 sm:-inset-20 z-[5]"
                 style={{
                   background:
-                    "radial-gradient(circle 46% at 50% 46%, rgba(47, 214, 161, 0.24) 0%, rgba(47, 214, 161, 0.11) 44%, transparent 74%)",
+                    "radial-gradient(circle 46% at 50% 48%, rgba(47, 214, 161, 0.24) 0%, rgba(47, 214, 161, 0.11) 44%, transparent 74%)",
                 }}
               />
 
@@ -424,11 +424,11 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
               <div
                 aria-label={t.orbitAria}
                 data-testid="hero-orbit-stage"
-                className="pointer-events-none absolute inset-x-0 bottom-[66px] min-[375px]:bottom-[84px] sm:bottom-[108px] lg:bottom-[122px] flex justify-center z-10"
+                className="pointer-events-none absolute inset-x-0 bottom-[64px] min-[375px]:bottom-[81px] sm:bottom-[101px] lg:bottom-[110px] flex justify-center z-10"
               >
                 <div
                   ref={ringRef}
-                  className="relative w-[244px] h-[244px] min-[375px]:w-[314px] min-[375px]:h-[314px] sm:w-[416px] sm:h-[416px] lg:w-[476px] lg:h-[476px] rounded-full"
+                  className="relative w-[216px] h-[216px] min-[375px]:w-[272px] min-[375px]:h-[272px] sm:w-[356px] sm:h-[356px] lg:w-[408px] lg:h-[408px] rounded-full"
                 >
                   {/* z-[1] Ring Tracks Strictly Behind Solid White Badges So Track Lines Never Cut Over Badges */}
                   <div
@@ -457,7 +457,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                       ref={innerLineRef}
                       viewBox="0 0 200 200"
                       data-testid="hero-inner-ring"
-                      className="absolute inset-[20%] w-[60%] h-[60%] overflow-visible"
+                      className="absolute inset-[18.5%] w-[63%] h-[63%] overflow-visible"
                     >
                       <circle
                         cx="100"
@@ -546,7 +546,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                           {/* Solid 100% opaque white badge circle with zero blur so ring line never bleeds through */}
                           <div
                             aria-label={brand.name}
-                            className={`relative z-[2] w-[36px] h-[36px] min-[375px]:w-[40px] min-[375px]:h-[40px] sm:w-[46px] sm:h-[46px] lg:w-[50px] lg:h-[50px] rounded-full bg-white overflow-hidden flex items-center justify-center shadow-[0_6px_18px_rgba(4,24,18,0.16)] ring-1 ring-[var(--accent)]/45 ${
+                            className={`relative z-[2] w-[32px] h-[32px] min-[375px]:w-[36px] min-[375px]:h-[36px] sm:w-[42px] sm:h-[42px] lg:w-[46px] lg:h-[46px] rounded-full bg-white overflow-hidden flex items-center justify-center shadow-[0_6px_18px_rgba(4,24,18,0.16)] ring-1 ring-[var(--accent)]/45 ${
                               brand.id === "ai-web" ? "p-1" : "p-1.5"
                             }`}
                           >

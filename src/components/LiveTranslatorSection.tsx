@@ -306,21 +306,21 @@ export function LiveTranslatorSection({ lang }: LiveTranslatorSectionProps) {
   };
 
   return (
-    <section id="translator" className="py-12 sm:py-16 lg:py-18">
+    <section id="translator" className="pt-4 pb-6 sm:pt-5 sm:pb-7 lg:pt-5 lg:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="glass-card p-6 sm:p-10">
-          <div className="flex flex-col min-[900px]:flex-row min-[900px]:items-end justify-between gap-6 mb-8">
+        <div className="glass-card p-5 sm:p-8">
+          <div className="flex flex-col min-[900px]:flex-row min-[900px]:items-end justify-between gap-5 mb-6">
             <div>
-              <p className="text-sm font-semibold text-[var(--accent)] mb-2">
+              <p className="text-xs sm:text-sm font-semibold text-[var(--accent)] mb-1.5">
                 {t.kicker}
               </p>
               <h2
-                className={`${headingFont} text-3xl sm:text-4xl leading-none text-[var(--text)] flex items-center gap-3`}
+                className={`${headingFont} text-xl sm:text-2xl lg:text-[1.65rem] leading-tight text-[var(--text)] flex items-center gap-2.5`}
               >
-                <Languages className="w-8 h-8 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                <Languages className="w-6 h-6 text-[var(--accent)] shrink-0" aria-hidden="true" />
                 <span>{t.heading}</span>
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[var(--muted)] max-w-2xl">
+              <p className="mt-2.5 text-sm sm:text-base text-[var(--muted)] max-w-2xl">
                 {t.subtitle}
               </p>
             </div>

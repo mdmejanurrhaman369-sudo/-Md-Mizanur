@@ -483,25 +483,25 @@ export const DICTIONARY = {
         {
           quote:
             "MD Mejan redesigned our wholesale billing portal from scratch. Invoice speed doubled and our staff learned the keyboard shortcuts in a single afternoon.",
-          name: "Arifuzzaman Khan",
-          role: "Managing Director",
-          company: "Apex Trade Distributors",
+          name: "Rajesh Verma",
+          role: "Uttar Pradesh",
+          company: "India",
           outcome: "2x faster daily billing workflow",
         },
         {
           quote:
             "Our SaaS onboarding drop-off fell dramatically after his UI overhaul. Clean visual hierarchy, thoughtful mobile responsiveness, and rock-solid engineering.",
-          name: "Sadia Rahman",
-          role: "Co-Founder",
-          company: "PulseBoard Ops",
+          name: "Priya Deshmukh",
+          role: "Mumbai",
+          company: "India",
           outcome: "+38% trial-to-paid conversion",
         },
         {
           quote:
             "From initial Figma wireframes to live deployment, communication was seamless. The bilingual support helped us reach regional merchants effortlessly.",
-          name: "Tanvir Ahmed",
-          role: "Operations Head",
-          company: "NovaCare Clinics",
+          name: "Arifuzzaman Khan",
+          role: "West Bengal",
+          company: "India",
           outcome: "42% reduction in patient wait times",
         },
       ],
@@ -526,7 +526,7 @@ export const DICTIONARY = {
     },
     contact: {
       kicker: "Build a Venture",
-      heading: "LET'S BUILD SOMETHING NEW",
+      heading: "Let's Build Something New",
       nameLabel: "Your Name",
       namePlaceholder: "Enter your full name",
       phoneLabel: "Phone Number",
@@ -767,25 +767,25 @@ export const DICTIONARY = {
         {
           quote:
             "এমডি মেজান আমাদের হোলসেল বিলিং পোর্টাল নতুন করে তৈরি করেছেন। ইনভয়েস গতি দ্বিগুণ হয়েছে এবং টিম খুব সহজেই ব্যবহার করতে পারছে।",
-          name: "আরিফুজ্জামান খান",
-          role: "ম্যানেজিং ডিরেক্টর",
-          company: "অ্যাপেক্স ট্রেড ডিস্ট্রিবিউটরস",
+          name: "রাজেশ ভার্মা",
+          role: "উত্তরপ্রদেশ",
+          company: "ভারত",
           outcome: "দৈনিক বিলিংয়ে ২গুণ গতি",
         },
         {
           quote:
             "তাঁর ইউআই ডিজাইন পরিবর্তনের পর আমাদের স্যাস প্ল্যাটফর্মে পেইড কনভার্সন ৩৮% বেড়েছে। কোডের মান ও রেসপন্সিভনেস অসাধারণ।",
-          name: "সাদিয়া রহমান",
-          role: "সহ-প্রতিষ্ঠাতা",
-          company: "পালসবোর্ড অপস",
+          name: "প্রিয়া দেশমুখ",
+          role: "মুম্বাই",
+          company: "ভারত",
           outcome: "+৩৮% ট্রায়াল থেকে পেইড কনভার্সন",
         },
         {
           quote:
-            "প্রথম স্কেচ থেকে লাইভ লঞ্চ পর্যন্ত যোগাযোগ ছিল চমৎকার। বাংলা ও সহজ ইন্টারফেস থাকায় আমাদের ক্লায়েন্টরা সহজে ব্যবহার করছে।",
-          name: "তানভীর আহমেদ",
-          role: "অপারেশনস হেড",
-          company: "নোভাকেয়ার ক্লিনিকস",
+            "প্রথম স্কেচ থেকে লাইভ লঞ্চ পর্যন্ত যোগাযোগ ছিল চমৎকার। সহজ ইন্টারফেস থাকায় আমাদের ক্লায়েন্টরা সহজে ব্যবহার করছে।",
+          name: "আরিফুজ্জামান খান",
+          role: "পশ্চিমবঙ্গ",
+          company: "ভারত",
           outcome: "অপেক্ষার সময় ৪২% কমেছে",
         },
       ],

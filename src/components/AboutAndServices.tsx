@@ -39,7 +39,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
       {/* ================================================================
           ABOUT + CORE CAPABILITIES (Clean Space Under Hero)
           ================================================================ */}
-      <section id="about" className="pt-8 pb-4 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-6">
+      <section id="about" className="pt-3 pb-3 sm:pt-4 sm:pb-4 lg:pt-4 lg:pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl reveal-item">
             <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
@@ -52,7 +52,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
         </div>
       </section>
 
-      <section id="services" className="pt-3 pb-10 sm:pt-4 sm:pb-12 lg:pb-14">
+      <section id="services" className="pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pb-7">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* 01 / 02 / 03 Outlined Numbered Cards Pulled Directly Up Under About */}
           <div className="grid grid-cols-1 min-[900px]:grid-cols-3 gap-4 sm:gap-5">

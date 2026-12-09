@@ -10,12 +10,16 @@ import {
 } from "lucide-react";
 import { DICTIONARY, type Language } from "../data/portfolioData";
 import { clamp, getNextTestimonialIndex } from "../utils/portfolioLogic";
+import rajeshVermaImg from "../assets/images/client_rajesh_verma_1796834487795.jpg";
+import priyaDeshmukhImg from "../assets/images/client_priya_deshmukh_1796834488045.jpg";
+import arifuzzamanKhanImg from "../assets/images/client_arifuzzaman_khan_1796834489442.jpg";
 
 interface ProcessAndTestimonialsProps {
   lang: Language;
 }
 
 const STEP_ICONS = [Compass, PenTool, Code2, Rocket];
+const CLIENT_AVATARS = [rajeshVermaImg, priyaDeshmukhImg, arifuzzamanKhanImg];
 
 export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
   const process = DICTIONARY[lang].process;
@@ -57,21 +61,17 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
   }, [paused, totalQuotes]);
 
   const currentQuote = testimonials.items[activeIdx];
-  const initials = currentQuote.name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("");
+  const currentAvatar = CLIENT_AVATARS[activeIdx % CLIENT_AVATARS.length];
 
   return (
     <>
       {/* ================================================================
           PROCESS SECTION
           ================================================================ */}
-      <section id="process" className="py-12 sm:py-16 lg:py-18">
+      <section id="process" className="pt-5 pb-7 sm:pt-7 sm:pb-9 lg:pt-8 lg:pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10 reveal-item">
-            <p className="text-sm font-semibold text-[var(--accent)] mb-2">
+          <div className="max-w-2xl mb-6 reveal-item">
+            <p className="text-sm font-semibold text-[var(--accent)] mb-1.5">
               {process.kicker}
             </p>
             <h2 className={`${headingFont} text-3xl sm:text-4xl leading-none text-[var(--text)]`}>
@@ -91,15 +91,15 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
               />
             </div>
 
-            <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-5">
               {process.steps.map((step, idx) => {
                 const Icon = STEP_ICONS[idx % STEP_ICONS.length];
                 return (
                   <article
                     key={step.num}
-                    className="reveal-item glass-card p-6 sm:p-7 relative"
+                    className="reveal-item glass-card p-5 sm:p-6 relative"
                   >
-                    <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="flex items-center justify-between gap-4 mb-3">
                       <span className="outlined-num text-4xl sm:text-5xl">
                         {step.num}
                       </span>
@@ -122,10 +122,10 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
       {/* ================================================================
           TESTIMONIALS SLIDER SECTION
           ================================================================ */}
-      <section aria-label={testimonials.regionAria} className="py-12 sm:py-16">
+      <section aria-label={testimonials.regionAria} className="pt-4 pb-6 sm:pt-5 sm:pb-8">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 reveal-item">
-            <p className="text-sm font-semibold text-[var(--accent)] mb-2">
+          <div className="text-center mb-6 reveal-item">
+            <p className="text-sm font-semibold text-[var(--accent)] mb-1.5">
               {testimonials.kicker}
             </p>
             <h2 className={`${headingFont} text-3xl sm:text-4xl leading-none text-[var(--text)]`}>
@@ -152,7 +152,7 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
               }
               touchStartX.current = null;
             }}
-            className="glass-card overflow-hidden p-7 sm:p-10 relative border-[var(--border-strong)]"
+            className="glass-card overflow-hidden p-5 sm:p-8 relative border-[var(--border-strong)]"
           >
             {/* Top Auto-Transfer Progress Indicator */}
             <div
@@ -168,7 +168,7 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
             </div>
 
             <div key={activeIdx} className="testimonial-transfer">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <span className="w-10 h-10 rounded-xl bg-[var(--accent)]/12 border border-[var(--accent)]/35 inline-flex items-center justify-center text-[var(--accent)]">
                   <Quote className="w-5 h-5" aria-hidden="true" />
                 </span>
@@ -177,24 +177,24 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
                 </span>
               </div>
 
-              <blockquote className="font-modern text-lg sm:text-2xl font-medium text-[var(--text)] leading-relaxed min-h-[104px]">
+              <blockquote className="font-modern text-lg sm:text-2xl font-medium text-[var(--text)] leading-relaxed min-h-[82px]">
                 “{currentQuote.quote}”
               </blockquote>
 
-              <div className="mt-7 pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="mt-5 pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span
-                    aria-hidden="true"
-                    className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0f7a5c] to-[#2fd6a1] text-[#041711] font-modern font-bold text-sm inline-flex items-center justify-center shrink-0 shadow"
-                  >
-                    {initials}
-                  </span>
+                  <img
+                    src={currentAvatar}
+                    alt={currentQuote.name}
+                    referrerPolicy="no-referrer"
+                    className="w-12 h-12 rounded-xl object-cover object-top shrink-0 shadow border border-[var(--accent)]/40"
+                  />
                   <div>
                     <p className="font-modern font-bold text-base sm:text-lg text-[var(--text)]">
                       {currentQuote.name}
                     </p>
                     <p className="text-xs sm:text-sm text-[var(--muted)]">
-                      {currentQuote.role} · {currentQuote.company}
+                      {currentQuote.role}, {currentQuote.company}
                     </p>
                   </div>
                 </div>

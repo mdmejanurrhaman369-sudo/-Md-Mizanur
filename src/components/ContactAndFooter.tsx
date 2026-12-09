@@ -86,13 +86,13 @@ export function ContactSection({ lang: _lang }: ContactAndFooterProps) {
   const mailtoFormUrl = buildMailtoUrl(BRAND_CONFIG.email, values);
 
   return (
-    <section id="contact" className="py-12 sm:py-16 lg:py-18">
+    <section id="contact" className="pt-4 pb-8 sm:pt-5 sm:pb-10 lg:pt-6 lg:pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10 reveal-item">
-            <p className="text-sm font-semibold text-[var(--accent)] mb-2">
+          <div className="max-w-4xl mb-6 reveal-item">
+            <p className="text-sm font-semibold text-[var(--accent)] mb-1.5">
               {c.kicker}
             </p>
-            <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
+            <h2 className="font-sub font-bold text-[clamp(1.35rem,5.2vw,2.2rem)] sm:text-3xl lg:text-4xl leading-none tracking-tight text-[var(--text)] whitespace-nowrap">
               {c.heading}
             </h2>
           </div>
