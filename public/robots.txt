@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sk-md-mizanur.vercel.app/sitemap.xml
+Sitemap: https://skmd-mizanur.vercel.app/sitemap.xml

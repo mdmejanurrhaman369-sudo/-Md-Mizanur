@@ -40,7 +40,7 @@ export const BRAND_CONFIG = {
   },
   socials: {
     github: "https://github.com/mdmejanurrhaman369-sudo",
-    google: "https://sk-md-mizanur.vercel.app/",
+    google: "https://skmd-mizanur.vercel.app/",
     linkedin: "https://in.linkedin.com/in/sk-md-mizanur-rahaman",
   },
 };
