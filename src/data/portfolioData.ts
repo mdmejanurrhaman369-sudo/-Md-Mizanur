@@ -39,8 +39,8 @@ export const BRAND_CONFIG = {
     bn: ["উদ্যোক্তা", "স্টার্টআপ নির্মাতা", "প্রতিষ্ঠাতা · ফায়েক্স", "এআই ও স্যাস আর্কিটেক্ট"],
   },
   socials: {
-    github: "",
-    google: "",
+    github: "https://github.com/mdmejanurrhaman369-sudo",
+    google: "https://skmizanur.vercel.app/",
     linkedin: "https://in.linkedin.com/in/sk-md-mizanur-rahaman",
   },
 };
@@ -67,6 +67,7 @@ export interface ProjectItem {
   categoryLabel: Record<Language, string>;
   title: Record<Language, string>;
   summary: Record<Language, string>;
+  summaryLines?: [string, string, string];
   description: Record<Language, string>;
   techStack: Record<Language, string[]>;
   year: Record<Language, string>;
@@ -89,9 +90,14 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "ফায়েক্স ডিজিটাল ইকোসিস্টেম প্ল্যাটফর্ম",
     },
     summary: {
-      en: "3-App Platform: User App, Institution Studio & Super Admin uniting Recharge & BBPS, Verified Institutions, Coins & Live Quiz.",
+      en: "3-app platform uniting recharge, BBPS utility billing, verified institutions, and live quizzes.",
       bn: "ইউজার অ্যাপ, ইনস্টিটিউশন স্টুডিও এবং সুপার অ্যাডমিন সমন্বিত পূর্ণাঙ্গ ডিজিটাল প্ল্যাটফর্ম।",
     },
+    summaryLines: [
+      "3-app platform uniting recharge,",
+      "BBPS utility billing, verified",
+      "institutions, and live quizzes.",
+    ],
     description: {
       en: "Complete multi-service digital venture uniting daily mobile recharge & BBPS utility with verified community institutions (mosques, madrasas, temples), digital contributions (Zakat, Fitra, monthly member bills), auditable reward coin ledgers, and high-concurrency real-time quizzes.",
       bn: "ইউজার অ্যাপ, ইনস্টিটিউশন স্টুডিও অ্যাপ এবং সুপার অ্যাডমিন ওয়েব প্যানেল নিয়ে গঠিত পূর্ণাঙ্গ ফায়েক্স ডিজিটাল ইকোসিস্টেম।",
@@ -129,9 +135,14 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "লেজারফ্লো জিএসটি ও পিওএস সুইট",
     },
     summary: {
-      en: "Multi-branch retail billing, thermal invoice printing, and real-time stock ledger.",
+      en: "Multi-branch retail POS billing, thermal invoice printing, and live stock ledger sync.",
       bn: "মাল্টি-ব্রাঞ্চ রিটেল বিলিং, থার্মাল ইনভয়েস প্রিন্টিং ও রিয়েল-টাইম স্টক লেজার।",
     },
+    summaryLines: [
+      "Multi-branch retail POS billing,",
+      "thermal invoice printing, and",
+      "real-time stock ledger control.",
+    ],
     description: {
       en: "Designed and engineered a keyboard-first billing & inventory platform handling 12,000+ daily invoices with offline queue sync, GST tax breakdowns, and automated WhatsApp receipt sharing.",
       bn: "কীবোর্ড-ফার্স্ট বিলিং ও ইনভেন্টরি প্ল্যাটফর্ম যা অফলাইন সিঙ্ক, জিএসটি হিসাব এবং স্বয়ংক্রিয় হোয়াটসঅ্যাপ রসিদ শেয়ারিংসহ দৈনিক ১২,০০০+ ইনভয়েস পরিচালনা করে।",
@@ -155,9 +166,14 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "পালসবোর্ড রেভিনিউ অপস",
     },
     summary: {
-      en: "Subscription analytics, cohort churn forecasting, and team workspace controls.",
+      en: "Subscription analytics, churn risk forecasting, and team controls inside one deck.",
       bn: "সাবস্ক্রিপশন বিশ্লেষণ, গ্রাহক ধরে রাখার পূর্বাভাস এবং টিম ওয়ার্কস্পেস নিয়ন্ত্রণ।",
     },
+    summaryLines: [
+      "Subscription analytics, cohort",
+      "churn forecasting, and team",
+      "controls inside one command deck.",
+    ],
     description: {
       en: "Full-stack B2B SaaS platform enabling founders to monitor MRR movements, automate dunning sequences, and manage role-based workspace permissions from a unified dark-mode command deck.",
       bn: "ব্যবসায়িক স্যাস প্ল্যাটফর্ম যা উদ্যোক্তাদের মাসিক আয় পর্যবেক্ষণ, স্বয়ংক্রিয় রিমাইন্ডার এবং রোল-ভিত্তিক টিম এক্সেস পরিচালনা সহজ করে।",
@@ -175,15 +191,20 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
     id: "kashpay-ui",
     category: "ui-design",
-    categoryLabel: { en: "UI Design", bn: "ইউআই ডিজাইন" },
+    categoryLabel: { en: "Product Systems", bn: "প্রোডাক্ট সিস্টেম" },
     title: {
-      en: "KashPay Digital Wallet UI",
-      bn: "ক্যাশপে ডিজিটাল ওয়ালেট ইউআই",
+      en: "KashPay Digital Wallet System",
+      bn: "ক্যাশপে ডিজিটাল ওয়ালেট সিস্টেম",
     },
     summary: {
-      en: "Design system and mobile banking flows focused on rapid peer-to-peer transfers.",
+      en: "Mobile fintech wallet flows with reusable components and biometric QR transfers.",
       bn: "দ্রুত লেনদেন ও মোবাইল ব্যাংকিংয়ের জন্য পূর্ণাঙ্গ ডিজাইন সিস্টেম।",
     },
+    summaryLines: [
+      "Mobile fintech wallet flows with",
+      "reusable system components and",
+      "instant biometric QR transfers.",
+    ],
     description: {
       en: "Crafted a bilingual mobile fintech interface system with 90+ reusable Figma components, high-contrast dark surfaces, biometric confirmation sheets, and instant QR scan flows.",
       bn: "৯০+ পুনঃব্যবহারযোগ্য ডিজাইন কম্পোনেন্ট, স্পষ্ট ডার্ক সারফেস এবং বায়োমেট্রিক পেমেন্ট ফ্লো সহ ফিনটেক ইন্টারফেস।",
@@ -207,9 +228,14 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "নোভাকেয়ার ক্লিনিক পোর্টাল",
     },
     summary: {
-      en: "Doctor scheduling, digital prescriptions, and patient queue tracking web app.",
+      en: "Doctor scheduling, digital records, and live patient queue tracking web platform.",
       bn: "ডাক্তার অ্যাপয়েন্টমেন্ট, ডিজিটাল প্রেসক্রিপশন ও রোগীর সিরিয়াল ট্র্যাকিং ওয়েব অ্যাপ।",
     },
+    summaryLines: [
+      "Doctor scheduling, digital patient",
+      "prescriptions, and automated queue",
+      "tracking built for busy clinics.",
+    ],
     description: {
       en: "Built an end-to-end clinic operations web application featuring real-time token displays, automated SMS/WhatsApp reminders, and structured patient visit timelines.",
       bn: "রিয়েল-টাইম টোকেন প্রদর্শন, স্বয়ংক্রিয় এসএমএস/হোয়াটসঅ্যাপ রিমাইন্ডার এবং রোগীর ইতিহাস সংরক্ষণসহ সম্পূর্ণ ক্লিনিক পরিচালনা অ্যাপ।",
@@ -233,9 +259,14 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "ভার্ডান্ট অনলাইন স্টোরফ্রন্ট",
     },
     summary: {
-      en: "High-speed headless storefront with instant cart drawer and COD verification.",
+      en: "High-speed headless storefront with instant cart drawer and WhatsApp COD checkout.",
       bn: "দ্রুতগতির অনলাইন শপ, তাৎক্ষণিক কার্ট ও ক্যাশ-অন-ডেলিভারি যাচাইকরণ।",
     },
+    summaryLines: [
+      "High-speed headless commerce store",
+      "with instant cart drawer flows and",
+      "one-tap WhatsApp COD verification.",
+    ],
     description: {
       en: "Engineered a conversion-focused e-commerce storefront featuring sub-second page transitions, smart bundle upsells, and one-tap WhatsApp order confirmation.",
       bn: "অতি দ্রুত পেজ পরিবর্তন, স্মার্ট বান্ডেল অফার ও এক ক্লিকে হোয়াটসঅ্যাপ অর্ডার নিশ্চিতকরণসহ আধুনিক ই-কমার্স স্টোর।",
@@ -252,36 +283,9 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const TRANSLATE_LANGUAGES = [
-  { code: "bn", label: { en: "Bengali", bn: "বাংলা" } },
-  { code: "en", label: { en: "English", bn: "ইংরেজি" } },
-  { code: "hi", label: { en: "Hindi", bn: "হিন্দি" } },
-  { code: "ar", label: { en: "Arabic", bn: "আরবি" } },
-  { code: "es", label: { en: "Spanish", bn: "স্প্যানিশ" } },
-  { code: "fr", label: { en: "French", bn: "ফরাসি" } },
-  { code: "de", label: { en: "German", bn: "জার্মান" } },
-  { code: "ja", label: { en: "Japanese", bn: "জাপানি" } },
-  { code: "ko", label: { en: "Korean", bn: "কোরিয়ান" } },
-  { code: "pt", label: { en: "Portuguese", bn: "পর্তুগিজ" } },
-  { code: "tr", label: { en: "Turkish", bn: "তুর্কি" } },
-  { code: "ur", label: { en: "Urdu", bn: "উর্দু" } },
-];
-
-export const VOICE_LABELS_BN: Record<string, string> = {
-  mirror: "স্বাভাবিক কণ্ঠস্বর (বক্তার মতো)",
-  Zephyr: "জেফির (কোমল)",
-  Kore: "কোরে (স্পষ্ট)",
-  Puck: "পাক (প্রাণবন্ত)",
-  Charon: "ক্যারন (গভীর)",
-  Fenrir: "ফেনরির (দৃঢ়)",
-  Aoede: "আওয়েদে (মধুর)",
-  Leda: "লেদা (শান্ত)",
-  Orus: "ওরাস (গম্ভীর)",
-};
-
 export const DICTIONARY = {
   en: {
-    pageTitle: "MD Mejan — UI Designer, Web Developer & SaaS Builder",
+    pageTitle: "MD Mejan — AI App Builder, Digital Ads & SaaS Architect",
     langToggleLabel: "BN",
     langToggleAria: "Switch language to Bengali",
     themeLightAria: "Switch to light mode",
@@ -298,26 +302,25 @@ export const DICTIONARY = {
       work: "Work",
       process: "Process",
       contact: "Contact",
-      liveTranslator: "Live Translator",
       whatsapp: "WhatsApp",
       available24h: "24/7 Available",
       available24hShort: "24/7",
       servicesMenu: [
-        { label: "UI/UX Design", desc: "High-contrast product interfaces", href: "#services" },
-        { label: "Web App", desc: "Fast full-stack React systems", href: "#services" },
-        { label: "Landing Page", desc: "Conversion-focused launches", href: "#services" },
-        { label: "SaaS Platform", desc: "Scalable multi-tenant software", href: "#services" },
+        { label: "Digital Marketing", desc: "Meta, Google & ChatGPT Ads", href: "#services" },
+        { label: "Full-Stack AI Apps", desc: "Fast AI web applications", href: "#services" },
+        { label: "SaaS Platforms", desc: "Scalable multi-tenant software", href: "#services" },
+        { label: "Brand Ad Creation", desc: "High-converting brand campaigns", href: "#services" },
       ],
       mobileSubItems: [
-        { label: "AI Automation", href: "#services" },
-        { label: "Development", href: "#services" },
-        { label: "Video Editing", href: "#services" },
-        { label: "Marketing", href: "#services" },
+        { label: "Digital Marketing", href: "#services" },
+        { label: "AI Web Apps", href: "#services" },
+        { label: "SaaS Platforms", href: "#services" },
+        { label: "Brand Ad Creation", href: "#services" },
         { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
         { label: "All", value: "all" as ProjectCategory },
-        { label: "UI Design", value: "ui-design" as ProjectCategory },
+        { label: "Product Systems", value: "ui-design" as ProjectCategory },
         { label: "Web Apps", value: "web-apps" as ProjectCategory },
         { label: "SaaS", value: "saas" as ProjectCategory },
         { label: "Billing Software", value: "billing" as ProjectCategory },
@@ -326,7 +329,7 @@ export const DICTIONARY = {
     hero: {
       kicker: "Venture Architect · Founder",
       headline: "AI & SAAS STARTUPS",
-      intro: "Designing next-gen interfaces, AI web apps, and scalable SaaS.",
+      intro: "Building AI web apps, digital ad engines, and scalable SaaS.",
       hireMe: "Build Together",
       viewWork: "View Work",
       liveVoiceBtn: "24/7 Available",
@@ -347,6 +350,43 @@ export const DICTIONARY = {
       lines: [
         "Building Fayex, a next-gen platform for communities and digital services.",
       ],
+      moreViewBtn: "More View",
+      lessViewBtn: "Hide Details",
+      goalsTitle: "My Business Goals",
+      goalsLead:
+        "My main goal is to build an innovative digital startup combining practical business services and community learning opportunities—delivering smooth service workflows, mobile recharge solutions, educational quiz platforms, student engagement systems, and partner-led skill-development resources in one unified ecosystem.",
+      goalsItems: [
+        {
+          num: "01",
+          title: "Planning",
+          desc: "Structuring clear product architecture, operational roadmaps, and sustainable venture growth.",
+        },
+        {
+          num: "02",
+          title: "Web & Mobile Products",
+          desc: "Developing fast, reliable cross-platform web applications and mobile products built for daily users.",
+        },
+        {
+          num: "03",
+          title: "Workflow Digitization",
+          desc: "Automating everyday institutional records, recurring member billing, and community workflows cleanly.",
+        },
+        {
+          num: "04",
+          title: "Service Integration",
+          desc: "Connecting secure mobile recharge, BBPS utility workflows, and QR-verified digital receipts.",
+        },
+        {
+          num: "05",
+          title: "Quiz & Educational Products",
+          desc: "Launching real-time interactive quizzes, student engagement modules, and partner skill-learning tools.",
+        },
+        {
+          num: "06",
+          title: "Testing & Improvement",
+          desc: "Running continuous quality audits, real user feedback cycles, and rapid system performance tuning.",
+        },
+      ],
       stats: [],
     },
     services: {
@@ -355,18 +395,43 @@ export const DICTIONARY = {
       cards: [
         {
           num: "01",
-          title: "UI/UX & Product Design",
-          desc: "Conversion-ready interfaces, design systems, and interactive prototypes crafted with sharp clarity.",
+          title: "Digital Marketing",
+          desc: "Targeted campaigns across Meta, Google, and ChatGPT Ads built to scale qualified brand leads.",
+          lines: [
+            "Targeted campaigns across Meta,",
+            "Google, and ChatGPT Ads built",
+            "to scale qualified brand leads.",
+          ] as [string, string, string],
         },
         {
           num: "02",
           title: "Full-Stack AI Web Apps",
-          desc: "Responsive, fast-loading AI web applications and high-impact landing pages engineered for scale.",
+          desc: "Fast AI web applications and high-converting ad experiences engineered cleanly for growth.",
+          lines: [
+            "Fast AI web applications and",
+            "high-converting ad experiences",
+            "engineered cleanly for growth.",
+          ] as [string, string, string],
         },
         {
           num: "03",
           title: "SaaS & Business Platforms",
-          desc: "End-to-end subscription SaaS products, automation dashboards, and custom POS billing systems.",
+          desc: "End-to-end subscription SaaS, automation dashboards, and POS billing software built to scale.",
+          lines: [
+            "End-to-end subscription SaaS,",
+            "automation dashboards, and POS",
+            "billing software built to scale.",
+          ] as [string, string, string],
+        },
+        {
+          num: "04",
+          title: "Brand Ad Creation",
+          desc: "High-impact brand ad creatives, campaign copywriting, and smart funnels driving stronger ROI.",
+          lines: [
+            "High-impact brand ad creatives,",
+            "campaign copywriting, and smart",
+            "funnels driving stronger ROI.",
+          ] as [string, string, string],
         },
       ],
       marqueeAria: "AI & Social Tech Stack",
@@ -393,25 +458,25 @@ export const DICTIONARY = {
         {
           name: "Starter",
           price: "₹7,000",
-          period: "/ landing page",
+          period: "/ Launch & Ads",
           featured: false,
-          desc: "Clean, high-speed launch site for new brands and product validation.",
+          desc: "Clean AI launch site and ad-ready brand foundation for new ventures.",
           features: [
-            "Custom Responsive UI/UX Design",
+            "Custom AI Launch Website Setup",
             "WhatsApp & Direct Email Lead Setup",
-            "SEO Meta & Performance Optimization",
+            "Meta & Google Ad Pixel Integration",
             "Fast Turnaround Launch",
           ],
         },
         {
           name: "Growth",
-          price: "₹19,999",
-          period: "/ web app",
+          price: "₹15,000",
+          period: "/ AI Web App",
           featured: true,
-          desc: "Complete interactive web application with AI workflows and admin tools.",
+          desc: "Complete interactive AI web app with ad tracking and admin workflows.",
           features: [
             "Complete Frontend + Backend API",
-            "AI & Automation Integration",
+            "AI & Marketing Workflow Automation",
             "Database & Auth Setup",
             "30 Days Post-Launch Support",
           ],
@@ -419,13 +484,13 @@ export const DICTIONARY = {
         {
           name: "Enterprise",
           price: "Custom",
-          period: "/ AI & SaaS suite",
+          period: "/ AI & SaaS Suite",
           featured: false,
-          desc: "Full-scale multi-tenant SaaS ecosystems or custom venture architectures.",
+          desc: "Full-scale multi-tenant SaaS ecosystems, brand ads, and custom ventures.",
           features: [
             "Multi-Tenant SaaS Architecture",
-            "Billing / Analytics / Reporting Engine",
-            "Dedicated Design System & QA",
+            "Billing / Ad Analytics / Reporting",
+            "Dedicated AI Engineering & QA",
             "24/7 Priority Scaling Support",
           ],
         },
@@ -453,22 +518,42 @@ export const DICTIONARY = {
         {
           num: "01",
           title: "Understand",
-          desc: "Deep discovery into your business model, user pain points, and target growth metrics.",
+          desc: "Deep discovery into your business goals, target audience needs, and core revenue growth metrics.",
+          descLines: [
+            "Deep discovery into your business",
+            "goals, target audience needs, and",
+            "core revenue growth metrics.",
+          ] as [string, string, string],
         },
         {
           num: "02",
-          title: "Design",
-          desc: "High-contrast wireframes, clickable prototypes, and a pixel-accurate visual language.",
+          title: "Architect",
+          desc: "Clear campaign funnels, AI system blueprints, and fast interactive flows built for conversion.",
+          descLines: [
+            "Clear campaign funnels, AI system",
+            "blueprints, and fast interactive",
+            "flows built for conversion.",
+          ] as [string, string, string],
         },
         {
           num: "03",
           title: "Develop",
-          desc: "Clean, modular frontend and backend architecture engineered for speed and security.",
+          desc: "Modular frontend and backend AI engineering tuned carefully for daily speed and security.",
+          descLines: [
+            "Modular frontend and backend",
+            "AI engineering tuned carefully",
+            "for daily speed and security.",
+          ] as [string, string, string],
         },
         {
           num: "04",
           title: "Deliver",
-          desc: "Thorough browser QA testing, live cloud deployment, documentation, and launch care.",
+          desc: "Thorough browser QA testing, live cloud deployment, clear guides, and scaling support.",
+          descLines: [
+            "Thorough browser QA testing,",
+            "live cloud deployment, clear",
+            "guides, and scaling support.",
+          ] as [string, string, string],
         },
       ],
     },
@@ -506,24 +591,7 @@ export const DICTIONARY = {
         },
       ],
     },
-    translator: {
-      kicker: "Real-Time Interpreter",
-      heading: "Live Speech-Translator",
-      subtitle:
-        "Speak naturally in any language—hear real-time translated voice output powered by Gemini Live Translate.",
-      targetLangLabel: "Translate Speech To",
-      voiceLabel: "Output Voice",
-      echoLabel: "Echo target language input",
-      startBtn: "Start Live Translation",
-      stopBtn: "Stop Session",
-      connecting: "Connecting to Gemini Live...",
-      listening: "Listening & Translating Live",
-      idle: "Ready for microphone input",
-      micMeterAria: "Microphone input level",
-      inputTitle: "You Said (Live Transcript)",
-      outputTitle: "Translated Output",
-      emptyTranscript: "Press Start Live Translation and speak into your microphone.",
-    },
+
     contact: {
       kicker: "Build a Venture",
       heading: "Let's Build Something New",
@@ -556,7 +624,7 @@ export const DICTIONARY = {
       pagesHeading: "Pages",
       connectHeading: "Connect",
       copyright: "© 2026 MD Mejan. All rights reserved.",
-      tagline: "UI Designer · Web Developer · AI & SaaS Builder",
+      tagline: "AI App Builder · Digital Ads · SaaS Architect",
       hoursBadge: "Open 24 Hours",
       tooltipWhatsapp: "Chat on WhatsApp",
     },
@@ -579,26 +647,25 @@ export const DICTIONARY = {
       work: "প্রজেক্ট",
       process: "কর্মপদ্ধতি",
       contact: "যোগাযোগ",
-      liveTranslator: "লাইভ ট্রান্সলেটর",
       whatsapp: "হোয়াটসঅ্যাপ",
       available24h: "২৪ ঘণ্টা অ্যাভেলেবেল",
       available24hShort: "২৪ ঘণ্টা",
       servicesMenu: [
-        { label: "ইউআই/ইউএক্স ডিজাইন", desc: "আধুনিক ও আকর্ষণীয় ইন্টারফেস", href: "#services" },
-        { label: "ওয়েব অ্যাপ", desc: "দ্রুত ও নির্ভরযোগ্য ওয়েব সিস্টেম", href: "#services" },
-        { label: "ল্যান্ডিং পেজ", desc: "বেশি কনভার্সন ও সেলস ফোকাসড", href: "#services" },
+        { label: "ডিজিটাল মার্কেটিং", desc: "মেটা, গুগল ও চ্যাটজিপিটি অ্যাডস", href: "#services" },
+        { label: "এআই ওয়েব অ্যাপ", desc: "দ্রুত ও নির্ভরযোগ্য এআই ওয়েব সিস্টেম", href: "#services" },
         { label: "স্যাস প্ল্যাটফর্ম", desc: "পূর্ণাঙ্গ সাবস্ক্রিপশন সফটওয়্যার", href: "#services" },
+        { label: "ব্র্যান্ড অ্যাড ক্রিয়েশন", desc: "কনভার্সন-ফোকাসড ব্র্যান্ড অ্যাড", href: "#services" },
       ],
       mobileSubItems: [
-        { label: "AI Automation", href: "#services" },
-        { label: "Development", href: "#services" },
-        { label: "Video Editing", href: "#services" },
-        { label: "Marketing", href: "#services" },
+        { label: "Digital Marketing", href: "#services" },
+        { label: "AI Web Apps", href: "#services" },
+        { label: "SaaS Platforms", href: "#services" },
+        { label: "Brand Ad Creation", href: "#services" },
         { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
         { label: "সবগুলো", value: "all" as ProjectCategory },
-        { label: "ইউআই ডিজাইন", value: "ui-design" as ProjectCategory },
+        { label: "প্রোডাক্ট সিস্টেম", value: "ui-design" as ProjectCategory },
         { label: "ওয়েব অ্যাপস", value: "web-apps" as ProjectCategory },
         { label: "স্যাস", value: "saas" as ProjectCategory },
         { label: "বিলিং সফটওয়্যার", value: "billing" as ProjectCategory },
@@ -790,24 +857,7 @@ export const DICTIONARY = {
         },
       ],
     },
-    translator: {
-      kicker: "সরাসরি ভয়েস অনুবাদক",
-      heading: "লাইভ স্পিচ-টু-স্পিচ অনুবাদ",
-      subtitle:
-        "যেকোনো ভাষায় কথা বলুন—লাইভ অনুবাদ প্রযুক্তির মাধ্যমে সাথে সাথে অনুদিত ভয়েস আউটপুট শুনুন।",
-      targetLangLabel: "অনুবাদের ভাষা",
-      voiceLabel: "ভয়েস স্টাইল",
-      echoLabel: "লক্ষ্য ভাষার কথাও পুনরাবৃত্তি করুন",
-      startBtn: "লাইভ অনুবাদ শুরু করুন",
-      stopBtn: "সেশন বন্ধ করুন",
-      connecting: "লাইভ অনুবাদকের সাথে সংযুক্ত হচ্ছে...",
-      listening: "শুনছি ও সরাসরি অনুবাদ করছি",
-      idle: "মাইক্রোফোনের জন্য প্রস্তুত",
-      micMeterAria: "মাইক্রোফোনের শব্দ মাত্রা",
-      inputTitle: "আপনি বলেছেন (সরাসরি)",
-      outputTitle: "অনুদিত আউটপুট",
-      emptyTranscript: "অনুবাদ শুরু করতে বাটনে ক্লিক করে মাইক্রোফোনে কথা বলুন।",
-    },
+
     contact: {
       kicker: "প্রজেক্ট নিয়ে কথা বলুন",
       heading: "যোগাযোগ করুন",

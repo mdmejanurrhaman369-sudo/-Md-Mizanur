@@ -175,12 +175,19 @@ export function WorkSection({
                     <span className="text-[var(--muted)]">{project.year.en}</span>
                   </div>
 
-                  <h3 className="mt-2 font-sub text-xl text-[var(--text)] group-hover:text-[var(--accent)] transition-colors text-balance">
+                  <h3 className="mt-2 font-sub text-xl text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-snug">
                     {project.title.en}
                   </h3>
 
-                  <p className="mt-2 text-[13.5px] text-[var(--muted)] leading-relaxed text-pretty">
-                    {project.summary.en}
+                  <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-[1.65]">
+                    {project.summaryLines
+                      ? project.summaryLines.map((line, lineIdx) => (
+                          <span key={line} className="sm:block">
+                            {line}
+                            {lineIdx < 2 ? " " : ""}
+                          </span>
+                        ))
+                      : project.summary.en}
                   </p>
                 </div>
               </div>

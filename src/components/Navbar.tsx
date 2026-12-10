@@ -3,7 +3,6 @@ import {
   Check,
   ChevronDown,
   Code2,
-  Languages,
   Layers,
   Layout,
   Menu,
@@ -154,7 +153,6 @@ export function Navbar({
     { label: "Process", href: "#process", sizeClass: "text-[0.92rem] font-semibold" },
     { label: "Services", href: "#services", sizeClass: "text-[0.92rem] font-semibold", hasSub: true },
     { label: "Contact", href: "#contact", sizeClass: "text-[0.9rem] font-semibold" },
-    { label: "Live Translator", href: "#translator", sizeClass: "text-[0.9rem] font-semibold" },
   ];
 
   return (
@@ -461,9 +459,6 @@ export function Navbar({
                       : "text-[var(--text)] hover:text-[var(--accent)]"
                   }`}
                 >
-                  {item.href === "#translator" && (
-                    <Languages className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
-                  )}
                   <span>{item.label}</span>
                 </a>
               );

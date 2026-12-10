@@ -94,9 +94,11 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
             <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-5 items-stretch">
               {process.steps.map((step, idx) => {
                 const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+                const descLines = "descLines" in step ? step.descLines : undefined;
                 return (
                   <article
                     key={step.num}
+                    style={{ transitionDelay: `${idx * 140}ms` }}
                     className="reveal-item glass-card h-full p-5 sm:p-6 relative"
                   >
                     <div className="flex items-center justify-between gap-4 mb-3">
@@ -107,9 +109,16 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </span>
                     </div>
-                    <h3 className={`${subFont} text-2xl text-[var(--text)] text-balance`}>{step.title}</h3>
-                    <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-relaxed text-pretty">
-                      {step.desc}
+                    <h3 className={`${subFont} text-2xl text-[var(--text)] leading-snug`}>{step.title}</h3>
+                    <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-[1.65]">
+                      {descLines
+                        ? descLines.map((line, lineIdx) => (
+                            <span key={line} className="sm:block">
+                              {line}
+                              {lineIdx < descLines.length - 1 ? " " : ""}
+                            </span>
+                          ))
+                        : step.desc}
                     </p>
                   </article>
                 );

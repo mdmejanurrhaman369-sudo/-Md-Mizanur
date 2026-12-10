@@ -4,7 +4,6 @@ import { HeroSection } from "./components/HeroSection";
 import { AboutAndServices } from "./components/AboutAndServices";
 import { WorkSection } from "./components/WorkSection";
 import { ProcessAndTestimonials } from "./components/ProcessAndTestimonials";
-import { LiveTranslatorSection } from "./components/LiveTranslatorSection";
 import { ContactSection, SiteFooter } from "./components/ContactAndFooter";
 import { ClickBurstOverlay } from "./components/ClickBurstOverlay";
 import { DICTIONARY, type Language, type ProjectCategory, type ThemeMode } from "./data/portfolioData";
@@ -128,7 +127,7 @@ export default function App() {
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 
-    const sectionIds = ["home", "about", "services", "work", "process", "translator", "contact"];
+    const sectionIds = ["home", "about", "services", "work", "process", "contact"];
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -234,7 +233,6 @@ export default function App() {
           reducedMotion={reducedMotion}
         />
         <ProcessAndTestimonials lang={lang} />
-        <LiveTranslatorSection lang={lang} />
         <ContactSection lang={lang} />
       </main>
 

@@ -1,4 +1,5 @@
-import { Check } from "lucide-react";
+import { useState } from "react";
+import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { WhatsAppIcon } from "./BrandIcons";
 import { BRAND_CONFIG, BRAND_LOGO_ASSETS, DICTIONARY, type Language } from "../data/portfolioData";
 import { buildWhatsAppUrl } from "../utils/portfolioLogic";
@@ -31,13 +32,14 @@ function MarqueeLogo({ id, label }: { id: string; label: string }) {
 }
 
 export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
+  const [moreViewOpen, setMoreViewOpen] = useState(false);
   const about = DICTIONARY.en.about;
   const services = DICTIONARY.en.services;
 
   return (
     <>
       {/* ================================================================
-          ABOUT + CORE CAPABILITIES (Clean Space Under Hero)
+          ABOUT + MORE VIEW ("MY BUSINESS GOALS")
           ================================================================ */}
       <section id="about" className="pt-3 pb-3 sm:pt-4 sm:pb-4 lg:pt-4 lg:pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,39 +47,113 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
             <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
               {about.heading}
             </h2>
-            <p className="mt-3 text-base sm:text-lg font-normal leading-relaxed text-[var(--muted)] text-pretty">
-              Building{" "}
-              <a
-                href="#home"
-                className="font-semibold text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--accent)]/55 underline-offset-2 transition-colors"
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+              <p className="text-base sm:text-lg font-normal leading-relaxed text-[var(--muted)] text-pretty">
+                Building{" "}
+                <a
+                  href="#home"
+                  className="font-semibold text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--accent)]/55 underline-offset-2 transition-colors"
+                >
+                  Fayex
+                </a>
+                , a next-gen platform for communities and digital services.
+              </p>
+
+              <button
+                type="button"
+                aria-expanded={moreViewOpen}
+                aria-controls="about-business-goals"
+                onClick={() => setMoreViewOpen((prev) => !prev)}
+                className="btn-outline-mint min-h-[38px] px-4 py-1.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent)] whitespace-nowrap cursor-pointer active:scale-95"
               >
-                Fayex
-              </a>
-              , a next-gen platform for communities and digital services.
-            </p>
+                <span>{moreViewOpen ? about.lessViewBtn : about.moreViewBtn}</span>
+                {moreViewOpen ? (
+                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
+
+          {moreViewOpen && (
+            <div
+              id="about-business-goals"
+              className="mt-5 mb-2 glass-card p-5 sm:p-7 border-[var(--border-strong)]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+                <div>
+                  <p className="text-xs font-modern font-semibold uppercase tracking-wider text-[var(--accent)] mb-1">
+                    {about.heading} · Fayex
+                  </p>
+                  <h3 className="font-sub font-bold text-2xl sm:text-3xl text-[var(--text)] tracking-tight">
+                    {about.goalsTitle}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMoreViewOpen(false)}
+                  className="text-xs font-modern font-semibold text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  {about.lessViewBtn}
+                </button>
+              </div>
+
+              <p className="mt-4 text-sm sm:text-[15px] text-[var(--muted)] leading-[1.65] max-w-4xl">
+                {about.goalsLead}
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+                {about.goalsItems.map((goal) => (
+                  <article
+                    key={goal.num}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 flex flex-col gap-2"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="outlined-num text-2xl leading-none shrink-0">
+                        {goal.num}
+                      </span>
+                      <h4 className="font-sub font-bold text-base sm:text-[17px] text-[var(--text)] leading-snug">
+                        {goal.title}
+                      </h4>
+                    </div>
+                    <p className="text-[13.5px] text-[var(--muted)] leading-[1.6]">
+                      {goal.desc}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
+      {/* ================================================================
+          SERVICES 01-04 (2x2 GRID WITH SEQUENTIAL STAGGERED REVEAL)
+          ================================================================ */}
       <section id="services" className="pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pb-7">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* 01 / 02 / 03 Outlined Numbered Cards Pulled Directly Up Under About */}
-          <div className="grid grid-cols-1 min-[900px]:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+          <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             {services.cards.map((card, idx) => (
               <article
                 key={card.num}
-                style={{ transitionDelay: `${idx * 80}ms` }}
-                className="reveal-item glass-card h-full p-5 sm:p-6 flex items-start gap-4"
+                style={{ transitionDelay: `${idx * 180}ms` }}
+                className="reveal-item glass-card h-full p-5 sm:p-6 flex items-start gap-4 sm:gap-5"
               >
                 <span className="outlined-num text-5xl sm:text-6xl shrink-0">
                   {card.num}
                 </span>
-                <div>
-                  <h3 className="font-sub font-bold text-lg sm:text-xl text-[var(--text)] tracking-tight text-balance">
+                <div className="min-w-0">
+                  <h3 className="font-sub font-bold text-lg sm:text-xl text-[var(--text)] tracking-tight leading-snug">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-[13.5px] sm:text-sm text-[var(--muted)] leading-relaxed text-pretty">
-                    {card.desc}
+                  <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-[1.65]">
+                    {card.lines.map((line, lineIdx) => (
+                      <span key={line} className="sm:block">
+                        {line}
+                        {lineIdx < card.lines.length - 1 ? " " : ""}
+                      </span>
+                    ))}
                   </p>
                 </div>
               </article>
@@ -85,7 +161,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
           </div>
         </div>
 
-        {/* Infinite Horizontal AI + Social Brand Logo Marquee (Using All Uploaded Brand PNGs) */}
+        {/* Infinite Horizontal AI + Social Brand Logo Marquee */}
         <div
           className="marquee-container mt-8 py-4 border-y border-[var(--border)] bg-[var(--surface-glass)] overflow-hidden"
           aria-label={services.marqueeAria}
@@ -112,7 +188,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
           </h3>
 
           <div className="grid grid-cols-1 min-[900px]:grid-cols-3 gap-5 items-stretch">
-            {services.tiers.map((tier) => {
+            {services.tiers.map((tier, idx) => {
               const tierWhatsapp = buildWhatsAppUrl(
                 BRAND_CONFIG.whatsappNumber,
                 `${services.chooseMessagePrefix} ${tier.name} (${tier.price}).`
@@ -121,6 +197,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
               return (
                 <article
                   key={tier.name}
+                  style={{ transitionDelay: `${idx * 120}ms` }}
                   className={`reveal-item glass-card p-6 sm:p-7 flex flex-col justify-between ${
                     tier.featured
                       ? "border-[var(--accent)] ring-1 ring-[var(--accent)]/40"
@@ -129,7 +206,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="font-modern font-bold text-2xl text-[var(--text)]">
+                      <h4 className="font-sub font-bold text-2xl sm:text-[26px] leading-none text-[var(--text)]">
                         {tier.name}
                       </h4>
                       {tier.featured && (
@@ -139,14 +216,16 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
                       )}
                     </div>
 
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl text-[var(--text)] tabular-nums">
+                    <div className="mt-3 flex items-baseline gap-2 flex-nowrap whitespace-nowrap">
+                      <span className="font-sub font-bold text-2xl sm:text-[26px] leading-none text-[var(--text)] tabular-nums whitespace-nowrap">
                         {tier.price}
                       </span>
-                      <span className="text-sm text-[var(--muted)]">{tier.period}</span>
+                      <span className="text-[13px] sm:text-sm text-[var(--muted)] whitespace-nowrap">
+                        {tier.period}
+                      </span>
                     </div>
 
-                    <p className="mt-2.5 text-sm text-[var(--muted)]">{tier.desc}</p>
+                    <p className="mt-3 text-sm text-[var(--muted)] leading-[1.6]">{tier.desc}</p>
 
                     <ul className="mt-5 flex flex-col gap-2.5 border-t border-[var(--border)] pt-4">
                       {tier.features.map((feat) => (
@@ -186,3 +265,4 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
     </>
   );
 }
+

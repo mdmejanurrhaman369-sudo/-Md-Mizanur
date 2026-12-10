@@ -330,7 +330,6 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
     { label: nav.services, href: "#services" },
     { label: nav.work, href: "#work" },
     { label: nav.process, href: "#process" },
-    { label: nav.liveTranslator, href: "#translator" },
     { label: nav.contact, href: "#contact" },
   ];
 
@@ -437,7 +436,7 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
                   >
                     Fayex
                   </a>{" "}
-                  Digital Solutions. Crafting fast interfaces, AI web apps &amp; scalable SaaS.
+                  Digital Solutions. Crafting AI web apps, digital ads &amp; scalable SaaS.
                 </p>
 
                 <div className="flex items-center gap-3 pt-1">
@@ -463,25 +462,51 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
                     <Linkedin className="w-5 h-5" aria-hidden="true" />
                   </a>
 
-                  {/* Multicolor Google G (inactive placeholder badge ready for URL) */}
-                  <span
-                    role="img"
-                    aria-label="Google (URL pending)"
-                    title="Google"
-                    className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] shadow-sm inline-flex items-center justify-center opacity-90 select-none"
-                  >
-                    <GoogleIcon className="w-5 h-5" />
-                  </span>
+                  {/* Multicolor Google G */}
+                  {BRAND_CONFIG.socials.google ? (
+                    <a
+                      href={BRAND_CONFIG.socials.google}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Google"
+                      title="Website"
+                      className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] shadow-md inline-flex items-center justify-center hover:brightness-105 hover:-translate-y-0.5 active:scale-95 transition-all"
+                    >
+                      <GoogleIcon className="w-5 h-5" />
+                    </a>
+                  ) : (
+                    <span
+                      role="img"
+                      aria-label="Google (URL pending)"
+                      title="Google"
+                      className="w-11 h-11 rounded-xl bg-white border border-[var(--border)] shadow-sm inline-flex items-center justify-center opacity-90 select-none"
+                    >
+                      <GoogleIcon className="w-5 h-5" />
+                    </span>
+                  )}
 
-                  {/* White GitHub mark on charcoal (inactive placeholder badge ready for URL) */}
-                  <span
-                    role="img"
-                    aria-label="GitHub (URL pending)"
-                    title="GitHub"
-                    className="w-11 h-11 rounded-xl bg-[#24292F] text-white border border-white/15 shadow-sm inline-flex items-center justify-center opacity-90 select-none"
-                  >
-                    <Github className="w-5 h-5" aria-hidden="true" />
-                  </span>
+                  {/* White GitHub mark on charcoal */}
+                  {BRAND_CONFIG.socials.github ? (
+                    <a
+                      href={BRAND_CONFIG.socials.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                      title="GitHub"
+                      className="w-11 h-11 rounded-xl bg-[#24292F] text-white border border-white/15 shadow-md inline-flex items-center justify-center hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all"
+                    >
+                      <Github className="w-5 h-5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span
+                      role="img"
+                      aria-label="GitHub (URL pending)"
+                      title="GitHub"
+                      className="w-11 h-11 rounded-xl bg-[#24292F] text-white border border-white/15 shadow-sm inline-flex items-center justify-center opacity-90 select-none"
+                    >
+                      <Github className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -549,12 +574,6 @@ export function SiteFooter({ lang: _lang }: ContactAndFooterProps) {
                   {f.connectHeading}
                 </h3>
                 <div className="flex flex-col gap-2 text-sm font-modern">
-                  <a
-                    href="#translator"
-                    className="text-[var(--muted)] hover:text-[var(--accent)] hover:translate-x-1 transition-all inline-flex items-center gap-1"
-                  >
-                    <span>Live Translate</span>
-                  </a>
                   <a
                     href="#contact"
                     className="text-[var(--muted)] hover:text-[var(--accent)] hover:translate-x-1 transition-all inline-flex items-center gap-1"
