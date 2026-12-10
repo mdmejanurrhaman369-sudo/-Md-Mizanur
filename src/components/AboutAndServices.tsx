@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { WhatsAppIcon } from "./BrandIcons";
 import { BRAND_CONFIG, BRAND_LOGO_ASSETS, DICTIONARY, type Language } from "../data/portfolioData";
 import { buildWhatsAppUrl } from "../utils/portfolioLogic";
@@ -65,14 +65,15 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
                   aria-expanded={moreViewOpen}
                   aria-controls="about-business-goals"
                   onClick={() => setMoreViewOpen((prev) => !prev)}
-                  className="btn-outline-mint px-2.5 py-0.5 min-h-[28px] inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-semibold text-[var(--accent)] whitespace-nowrap cursor-pointer active:scale-95 rounded-lg"
+                  className="btn-outline-mint px-2.5 py-0.5 min-h-[28px] inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-semibold text-[var(--accent)] whitespace-nowrap cursor-pointer active:scale-95 rounded-lg touch-manipulation transition-all duration-200"
                 >
                   <span>{moreViewOpen ? about.lessViewBtn : about.moreViewBtn}</span>
-                  {moreViewOpen ? (
-                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ease-out ${
+                      moreViewOpen ? "rotate-180" : "rotate-0"
+                    }`}
+                    aria-hidden="true"
+                  />
                 </button>
               </span>
             </p>
@@ -81,7 +82,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
           {moreViewOpen && (
             <div
               id="about-business-goals"
-              className="mt-5 mb-2 glass-card p-5 sm:p-7 border-[var(--border-strong)]"
+              className="goals-panel-enter mt-5 mb-2 glass-card p-5 sm:p-7 border-[var(--border-strong)]"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                 <div>
@@ -95,21 +96,23 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
                 <button
                   type="button"
                   onClick={() => setMoreViewOpen(false)}
-                  className="text-xs font-modern font-semibold text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                  className="text-xs font-modern font-semibold text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer touch-manipulation"
                 >
                   {about.lessViewBtn}
                 </button>
               </div>
 
-              <p className="mt-4 text-sm sm:text-[15px] text-[var(--muted)] leading-[1.65] max-w-4xl">
-                {about.goalsLead}
+              <p className="mt-4 w-full text-[15.5px] sm:text-[17px] text-[var(--muted)] leading-[1.68] max-sm:text-justify sm:text-left">
+                I&apos;m <strong className="font-semibold text-[var(--text)]">{about.goalsName}</strong>{" "}
+                — {about.goalsLeadRest}
               </p>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-                {about.goalsItems.map((goal) => (
+                {about.goalsItems.map((goal, idx) => (
                   <article
                     key={goal.num}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 flex flex-col gap-2"
+                    style={{ animationDelay: `${idx * 45}ms` }}
+                    className="goal-card-enter rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 flex flex-col gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="outlined-num text-2xl leading-none shrink-0">

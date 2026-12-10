@@ -413,7 +413,7 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
                   void playWaterSplashSound(RIPPLE_INTRO_DURATION_MS);
                 }
               }}
-              className="relative flex items-end justify-center w-[288px] h-[312px] min-[375px]:w-[358px] min-[375px]:h-[388px] sm:w-[464px] sm:h-[496px] lg:w-[526px] lg:h-[560px] cursor-pointer"
+              className="relative flex items-end justify-center w-[288px] h-[312px] min-[375px]:w-[358px] min-[375px]:h-[388px] sm:w-[464px] sm:h-[496px] lg:w-[526px] lg:h-[560px] cursor-pointer touch-manipulation"
             >
               {/* Layer 0 (z-[5], BACKMOST): Soft Feathered Studio Back Halo */}
               <div

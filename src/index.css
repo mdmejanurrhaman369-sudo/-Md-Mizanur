@@ -20,6 +20,7 @@
   --glow: rgba(47, 214, 161, 0.22);
   --btn-text: #ffffff;
   --gutter-bg: #030506;
+  --frame-bg: #0b1f1a;
   --shadow-card: 0 20px 50px rgba(2, 10, 8, 0.45);
   --font-display: "Barlow Condensed", "Bebas Neue", "Hind Siliguri", sans-serif;
   --font-sub: "Space Grotesk", "Inter", "Hind Siliguri", sans-serif;
@@ -35,7 +36,7 @@
   --bg-deep: #dcf4e9;
   --surface: #ffffff;
   --surface-elevated: #f6fdf9;
-  --surface-glass: rgba(255, 255, 255, 0.9);
+  --surface-glass: rgba(232, 249, 241, 0.92);
   --footer-wave: #cbeadf;
   --text: #0a1f18;
   --muted: #3d5c50;
@@ -45,7 +46,8 @@
   --border-strong: rgba(0, 176, 116, 0.52);
   --glow: rgba(0, 196, 132, 0.18);
   --btn-text: #ffffff;
-  --gutter-bg: #ffffff;
+  --gutter-bg: #dff5eb;
+  --frame-bg: #bfe6d8;
   --shadow-card: 0 18px 40px rgba(10, 31, 24, 0.08);
 }
 
@@ -55,7 +57,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
-  background-color: var(--bg);
+  background-color: var(--frame-bg);
 }
 
 body {
@@ -69,7 +71,9 @@ body {
 }
 
 @media (max-width: 1280px) {
-  html,
+  html {
+    background-color: var(--frame-bg);
+  }
   body {
     background-color: var(--bg);
   }
@@ -141,9 +145,9 @@ html[lang="bn"] body {
 
 [data-theme="light"] .cinematic-backdrop {
   background-image:
-    radial-gradient(ellipse 75% 55% at 72% 14%, rgba(15, 157, 116, 0.12) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 50% at 15% 45%, rgba(47, 214, 161, 0.1) 0%, transparent 70%),
-    linear-gradient(180deg, #f2fbf7 0%, #e7f6ef 100%);
+    radial-gradient(ellipse 75% 55% at 72% 14%, rgba(15, 157, 116, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 15% 45%, rgba(47, 214, 161, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, #cbeadf 0%, #def5ec 10%, #f2fbf7 26%, #e4f6ee 100%);
 }
 
 /* ==========================================================================
@@ -505,6 +509,38 @@ html[lang="bn"] body {
   transform: scaleX(1);
 }
 
+/* My Business Goals expand & staggered card entrance */
+@keyframes goalsPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.goals-panel-enter {
+  transform-origin: top center;
+  animation: goalsPanelReveal 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes goalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.goal-card-enter {
+  animation: goalCardIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -518,6 +554,11 @@ html[lang="bn"] body {
   .orbit-ring,
   .orbit-ring-reverse,
   .dropdown-panel,
+  .drawer-item-enter,
+  .testimonial-transfer,
+  .testimonial-progress-fill,
+  .goals-panel-enter,
+  .goal-card-enter,
   .click-burst-ring,
   .spotlight-swap {
     animation: none !important;

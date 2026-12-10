@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f2fbf7" />
+    <meta name="theme-color" content="#bfe6d8" />
+    <meta name="msapplication-TileColor" content="#bfe6d8" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>MD Mejan — AI App Builder, Digital Ads &amp; SaaS Architect</title>
     <meta
       name="description"
@@ -30,15 +31,21 @@
           var saved = localStorage.getItem('mdmejan-theme-v2');
           var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
           document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
           if (theme === 'dark') {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
           }
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1f1a' : '#f2fbf7');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1f1a' : '#bfe6d8');
+          var tileMeta = document.querySelector('meta[name="msapplication-TileColor"]');
+          if (tileMeta) tileMeta.setAttribute('content', theme === 'dark' ? '#0b1f1a' : '#bfe6d8');
+          var appleMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+          if (appleMeta) appleMeta.setAttribute('content', theme === 'dark' ? 'black-translucent' : 'default');
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.style.colorScheme = 'light';
           document.documentElement.classList.remove('dark');
         }
       })();

@@ -29,18 +29,28 @@ export default function App() {
   const scrollBarRef = useRef<HTMLDivElement>(null);
   const cursorGlowRef = useRef<HTMLDivElement>(null);
 
-  // Sync theme to documentElement, localStorage & mobile browser status-bar theme-color
+  // Sync theme to documentElement, colorScheme, localStorage & mobile/desktop browser chrome tint
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
     if (theme === "dark") {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
     }
+    const barColor = theme === "dark" ? "#0b1f1a" : "#bfe6d8";
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0b1f1a" : "#f2fbf7");
+      metaTheme.setAttribute("content", barColor);
+    }
+    const tileTheme = document.querySelector('meta[name="msapplication-TileColor"]');
+    if (tileTheme) {
+      tileTheme.setAttribute("content", barColor);
+    }
+    const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (appleStatus) {
+      appleStatus.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
     }
     try {
       window.localStorage.setItem("mdmejan-theme-v2", theme);
@@ -111,9 +121,36 @@ export default function App() {
     };
   }, [reducedMotion]);
 
-  // Scroll reveal + Active section highlight via IntersectionObserver
+  // Scroll reveal + Active section highlight via IntersectionObserver (never leaves jumped/above-fold elements invisible)
   useEffect(() => {
     const revealEls = Array.from(document.querySelectorAll(".reveal-item, .reveal-line"));
+    let scrollRaf = 0;
+
+    const revealPassedOrVisible = () => {
+      scrollRaf = 0;
+      const cutoff = window.innerHeight + 90;
+      let remaining = 0;
+      for (const el of revealEls) {
+        if (el.classList.contains("is-visible")) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= cutoff) {
+          el.classList.add("is-visible");
+        } else {
+          remaining++;
+        }
+      }
+      if (remaining === 0) {
+        window.removeEventListener("scroll", onRevealScroll);
+        window.removeEventListener("hashchange", onRevealScroll);
+      }
+    };
+
+    const onRevealScroll = () => {
+      if (!scrollRaf) {
+        scrollRaf = window.requestAnimationFrame(revealPassedOrVisible);
+      }
+    };
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -123,9 +160,12 @@ export default function App() {
           }
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+      { threshold: 0.01, rootMargin: "90px 0px 90px 0px" }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
+    revealPassedOrVisible();
+    window.addEventListener("scroll", onRevealScroll, { passive: true });
+    window.addEventListener("hashchange", onRevealScroll);
 
     const sectionIds = ["home", "about", "services", "work", "process", "contact"];
     const sectionObserver = new IntersectionObserver(
@@ -144,6 +184,9 @@ export default function App() {
     });
 
     return () => {
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      window.removeEventListener("scroll", onRevealScroll);
+      window.removeEventListener("hashchange", onRevealScroll);
       revealObserver.disconnect();
       sectionObserver.disconnect();
     };

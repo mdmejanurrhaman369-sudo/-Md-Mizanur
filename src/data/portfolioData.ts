@@ -309,13 +309,13 @@ export const DICTIONARY = {
         { label: "Digital Marketing", desc: "Meta, Google & ChatGPT Ads", href: "#services" },
         { label: "Full-Stack AI Apps", desc: "Fast AI web applications", href: "#services" },
         { label: "SaaS Platforms", desc: "Scalable multi-tenant software", href: "#services" },
-        { label: "Brand Ad Creation", desc: "High-converting brand campaigns", href: "#services" },
+        { label: "Brand AI Ads Creation", desc: "High-converting brand campaigns", href: "#services" },
       ],
       mobileSubItems: [
         { label: "Digital Marketing", href: "#services" },
         { label: "AI Web Apps", href: "#services" },
         { label: "SaaS Platforms", href: "#services" },
-        { label: "Brand Ad Creation", href: "#services" },
+        { label: "Brand AI Ads Creation", href: "#services" },
         { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
@@ -353,8 +353,11 @@ export const DICTIONARY = {
       moreViewBtn: "More View",
       lessViewBtn: "Hide Details",
       goalsTitle: "My Business Goals",
+      goalsName: "SK MD Mizanur",
+      goalsLeadRest:
+        "my goal is to build an innovative digital startup blending smart business services, fast mobile recharge tools, live educational quizzes, student engagement, and partner skill growth inside one unified digital platform.",
       goalsLead:
-        "My main goal is to build an innovative digital startup combining practical business services and community learning opportunities—delivering smooth service workflows, mobile recharge solutions, educational quiz platforms, student engagement systems, and partner-led skill-development resources in one unified ecosystem.",
+        "I'm SK MD Mizanur — my goal is to build an innovative digital startup blending smart business services, fast mobile recharge tools, live educational quizzes, student engagement, and partner skill growth inside one unified digital platform.",
       goalsItems: [
         {
           num: "01",
@@ -425,11 +428,11 @@ export const DICTIONARY = {
         },
         {
           num: "04",
-          title: "Brand Ad Creation",
-          desc: "High-impact brand ad creatives, conversion copywriting, and ad funnels built for rapid ROI.",
+          title: "Brand AI Ads Creation",
+          desc: "High-impact AI brand creatives, smart conversion copy, and ad funnels built for rapid ROI.",
           lines: [
-            "High-impact brand ad creatives,",
-            "conversion copywriting, and ad",
+            "High-impact AI brand creatives,",
+            "smart conversion copy, and ad",
             "funnels built for rapid ROI.",
           ] as [string, string, string],
         },
@@ -660,7 +663,7 @@ export const DICTIONARY = {
         { label: "Digital Marketing", href: "#services" },
         { label: "AI Web Apps", href: "#services" },
         { label: "SaaS Platforms", href: "#services" },
-        { label: "Brand Ad Creation", href: "#services" },
+        { label: "Brand AI Ads Creation", href: "#services" },
         { label: "Portfolio", href: "#work" },
       ],
       workMenu: [
