@@ -53,3 +53,23 @@ export function computeLetterRippleLiftPx(
   const lift = 0.5 * (1 + Math.cos(Math.PI * norm)) * maxLiftPx;
   return Number(lift.toFixed(2));
 }
+
+/**
+ * Computes water splash audio gain (0..peakGain) tied to the circular ripple propagation:
+ * brief crisp attack, full splash presence, then smooth decay dissolving into silence.
+ */
+export function computeRippleSoundGain(
+  elapsedMs: number,
+  durationMs: number = RIPPLE_INTRO_DURATION_MS,
+  peakGain: number = 0.52
+): number {
+  if (elapsedMs < 0 || durationMs <= 0 || elapsedMs >= durationMs) return 0;
+  const attackMs = 20;
+  if (elapsedMs < attackMs) {
+    return Number(((elapsedMs / attackMs) * peakGain).toFixed(4));
+  }
+  const progress = Math.min(1, Math.max(0, (elapsedMs - attackMs) / Math.max(1, durationMs - attackMs)));
+  const decay = Math.pow(1 - progress, 1.85);
+  return Number((peakGain * decay).toFixed(4));
+}
+

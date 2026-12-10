@@ -113,7 +113,7 @@ export function ProcessAndTestimonials({ lang }: ProcessAndTestimonialsProps) {
                     <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-[1.65]">
                       {descLines
                         ? descLines.map((line, lineIdx) => (
-                            <span key={line} className="sm:block">
+                            <span key={line} className="block sm:inline">
                               {line}
                               {lineIdx < descLines.length - 1 ? " " : ""}
                             </span>

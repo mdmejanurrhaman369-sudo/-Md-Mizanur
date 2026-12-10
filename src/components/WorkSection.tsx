@@ -182,7 +182,7 @@ export function WorkSection({
                   <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-[1.65]">
                     {project.summaryLines
                       ? project.summaryLines.map((line, lineIdx) => (
-                          <span key={line} className="sm:block">
+                          <span key={line} className="block sm:inline">
                             {line}
                             {lineIdx < 2 ? " " : ""}
                           </span>

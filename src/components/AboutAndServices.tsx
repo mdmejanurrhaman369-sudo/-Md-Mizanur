@@ -43,37 +43,39 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
           ================================================================ */}
       <section id="about" className="pt-3 pb-3 sm:pt-4 sm:pb-4 lg:pt-4 lg:pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl reveal-item">
+          <div className="max-w-5xl reveal-item">
             <h2 className="font-sub font-bold text-3xl sm:text-4xl leading-none tracking-tight text-[var(--text)]">
               {about.heading}
             </h2>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5">
-              <p className="text-base sm:text-lg font-normal leading-relaxed text-[var(--muted)] text-pretty">
-                Building{" "}
+            <p className="mt-3 text-[13.5px] min-[375px]:text-[15px] sm:text-lg font-normal leading-relaxed text-[var(--muted)]">
+              <span className="max-sm:block sm:inline">
+                Co-Founder at{" "}
                 <a
                   href="#home"
                   className="font-semibold text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--accent)]/55 underline-offset-2 transition-colors"
                 >
                   Fayex
-                </a>
-                , a next-gen platform for communities and digital services.
-              </p>
-
-              <button
-                type="button"
-                aria-expanded={moreViewOpen}
-                aria-controls="about-business-goals"
-                onClick={() => setMoreViewOpen((prev) => !prev)}
-                className="btn-outline-mint min-h-[38px] px-4 py-1.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent)] whitespace-nowrap cursor-pointer active:scale-95"
-              >
-                <span>{moreViewOpen ? about.lessViewBtn : about.moreViewBtn}</span>
-                {moreViewOpen ? (
-                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
+                </a>{" "}
+                | Building Next-Gen
+              </span>{" "}
+              <span className="inline-flex items-center flex-nowrap whitespace-nowrap gap-2 align-baseline">
+                <span>Digital Ecosystems.</span>
+                <button
+                  type="button"
+                  aria-expanded={moreViewOpen}
+                  aria-controls="about-business-goals"
+                  onClick={() => setMoreViewOpen((prev) => !prev)}
+                  className="btn-outline-mint px-2.5 py-0.5 min-h-[28px] inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-semibold text-[var(--accent)] whitespace-nowrap cursor-pointer active:scale-95 rounded-lg"
+                >
+                  <span>{moreViewOpen ? about.lessViewBtn : about.moreViewBtn}</span>
+                  {moreViewOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </span>
+            </p>
           </div>
 
           {moreViewOpen && (
@@ -149,7 +151,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
                   </h3>
                   <p className="mt-2 text-[13.5px] sm:text-sm text-[var(--muted)] leading-[1.65]">
                     {card.lines.map((line, lineIdx) => (
-                      <span key={line} className="sm:block">
+                      <span key={line} className="block sm:inline">
                         {line}
                         {lineIdx < card.lines.length - 1 ? " " : ""}
                       </span>

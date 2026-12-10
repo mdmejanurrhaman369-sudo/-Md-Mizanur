@@ -94,9 +94,9 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "ইউজার অ্যাপ, ইনস্টিটিউশন স্টুডিও এবং সুপার অ্যাডমিন সমন্বিত পূর্ণাঙ্গ ডিজিটাল প্ল্যাটফর্ম।",
     },
     summaryLines: [
-      "3-app platform uniting recharge,",
-      "BBPS utility billing, verified",
-      "institutions, and live quizzes.",
+      "3-app system uniting recharge,",
+      "BBPS utility pay, institutions,",
+      "and live community quizzes.",
     ],
     description: {
       en: "Complete multi-service digital venture uniting daily mobile recharge & BBPS utility with verified community institutions (mosques, madrasas, temples), digital contributions (Zakat, Fitra, monthly member bills), auditable reward coin ledgers, and high-concurrency real-time quizzes.",
@@ -140,8 +140,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     },
     summaryLines: [
       "Multi-branch retail POS billing,",
-      "thermal invoice printing, and",
-      "real-time stock ledger control.",
+      "thermal receipt printing, and",
+      "live stock ledger tracking.",
     ],
     description: {
       en: "Designed and engineered a keyboard-first billing & inventory platform handling 12,000+ daily invoices with offline queue sync, GST tax breakdowns, and automated WhatsApp receipt sharing.",
@@ -171,8 +171,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     },
     summaryLines: [
       "Subscription analytics, cohort",
-      "churn forecasting, and team",
-      "controls inside one command deck.",
+      "churn tracking, and smart team",
+      "controls inside one deck.",
     ],
     description: {
       en: "Full-stack B2B SaaS platform enabling founders to monitor MRR movements, automate dunning sequences, and manage role-based workspace permissions from a unified dark-mode command deck.",
@@ -202,8 +202,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     },
     summaryLines: [
       "Mobile fintech wallet flows with",
-      "reusable system components and",
-      "instant biometric QR transfers.",
+      "reusable system modules and",
+      "instant QR payment sheets.",
     ],
     description: {
       en: "Crafted a bilingual mobile fintech interface system with 90+ reusable Figma components, high-contrast dark surfaces, biometric confirmation sheets, and instant QR scan flows.",
@@ -232,9 +232,9 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "ডাক্তার অ্যাপয়েন্টমেন্ট, ডিজিটাল প্রেসক্রিপশন ও রোগীর সিরিয়াল ট্র্যাকিং ওয়েব অ্যাপ।",
     },
     summaryLines: [
-      "Doctor scheduling, digital patient",
-      "prescriptions, and automated queue",
-      "tracking built for busy clinics.",
+      "Doctor booking, smart patient",
+      "records, and live token queue",
+      "tracking built for clinics.",
     ],
     description: {
       en: "Built an end-to-end clinic operations web application featuring real-time token displays, automated SMS/WhatsApp reminders, and structured patient visit timelines.",
@@ -263,9 +263,9 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       bn: "দ্রুতগতির অনলাইন শপ, তাৎক্ষণিক কার্ট ও ক্যাশ-অন-ডেলিভারি যাচাইকরণ।",
     },
     summaryLines: [
-      "High-speed headless commerce store",
-      "with instant cart drawer flows and",
-      "one-tap WhatsApp COD verification.",
+      "Fast headless D2C storefront",
+      "with instant cart drawers and",
+      "one-tap WhatsApp checkout.",
     ],
     description: {
       en: "Engineered a conversion-focused e-commerce storefront featuring sub-second page transitions, smart bundle upsells, and one-tap WhatsApp order confirmation.",
@@ -348,7 +348,7 @@ export const DICTIONARY = {
       kicker: "About",
       heading: "About",
       lines: [
-        "Building Fayex, a next-gen platform for communities and digital services.",
+        "Co-Founder at Fayex | Building Next-Gen Digital Ecosystems.",
       ],
       moreViewBtn: "More View",
       lessViewBtn: "Hide Details",
@@ -406,31 +406,31 @@ export const DICTIONARY = {
         {
           num: "02",
           title: "Full-Stack AI Web Apps",
-          desc: "Fast AI web applications and high-converting ad experiences engineered cleanly for growth.",
+          desc: "Custom AI web applications with conversion-ready ad funnels engineered cleanly for scale.",
           lines: [
-            "Fast AI web applications and",
-            "high-converting ad experiences",
-            "engineered cleanly for growth.",
+            "Custom AI web applications with",
+            "conversion-ready ad funnels",
+            "engineered cleanly for scale.",
           ] as [string, string, string],
         },
         {
           num: "03",
           title: "SaaS & Business Platforms",
-          desc: "End-to-end subscription SaaS, automation dashboards, and POS billing software built to scale.",
+          desc: "Multi-tenant subscription SaaS, smart workflow dashboards, and scalable POS billing software.",
           lines: [
-            "End-to-end subscription SaaS,",
-            "automation dashboards, and POS",
-            "billing software built to scale.",
+            "Multi-tenant subscription SaaS,",
+            "smart workflow dashboards, and",
+            "scalable POS billing software.",
           ] as [string, string, string],
         },
         {
           num: "04",
           title: "Brand Ad Creation",
-          desc: "High-impact brand ad creatives, campaign copywriting, and smart funnels driving stronger ROI.",
+          desc: "High-impact brand ad creatives, conversion copywriting, and ad funnels built for rapid ROI.",
           lines: [
             "High-impact brand ad creatives,",
-            "campaign copywriting, and smart",
-            "funnels driving stronger ROI.",
+            "conversion copywriting, and ad",
+            "funnels built for rapid ROI.",
           ] as [string, string, string],
         },
       ],
@@ -518,40 +518,40 @@ export const DICTIONARY = {
         {
           num: "01",
           title: "Understand",
-          desc: "Deep discovery into your business goals, target audience needs, and core revenue growth metrics.",
+          desc: "Deep discovery into your business goals, target audience needs, and key revenue growth metrics.",
           descLines: [
             "Deep discovery into your business",
             "goals, target audience needs, and",
-            "core revenue growth metrics.",
+            "key revenue growth metrics.",
           ] as [string, string, string],
         },
         {
           num: "02",
           title: "Architect",
-          desc: "Clear campaign funnels, AI system blueprints, and fast interactive flows built for conversion.",
+          desc: "Clear campaign funnels, smart AI blueprints, and fast interactive user flows built to convert.",
           descLines: [
-            "Clear campaign funnels, AI system",
+            "Clear campaign funnels, smart AI",
             "blueprints, and fast interactive",
-            "flows built for conversion.",
+            "user flows built to convert.",
           ] as [string, string, string],
         },
         {
           num: "03",
           title: "Develop",
-          desc: "Modular frontend and backend AI engineering tuned carefully for daily speed and security.",
+          desc: "Clean modular frontend code and scalable AI backends engineered for daily speed and security.",
           descLines: [
-            "Modular frontend and backend",
-            "AI engineering tuned carefully",
+            "Clean modular frontend code and",
+            "scalable AI backends engineered",
             "for daily speed and security.",
           ] as [string, string, string],
         },
         {
           num: "04",
           title: "Deliver",
-          desc: "Thorough browser QA testing, live cloud deployment, clear guides, and scaling support.",
+          desc: "Complete cross-browser QA tests, live cloud deployment, training guides, and scaling support.",
           descLines: [
-            "Thorough browser QA testing,",
-            "live cloud deployment, clear",
+            "Complete cross-browser QA tests,",
+            "live cloud deployment, training",
             "guides, and scaling support.",
           ] as [string, string, string],
         },

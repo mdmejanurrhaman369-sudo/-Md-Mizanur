@@ -17,6 +17,7 @@ import {
   computeLetterRippleLiftPx,
   computeRippleState,
 } from "../utils/ripplePhysics";
+import { playWaterSplashSound, preloadWaterSplashAudio } from "../utils/waterAudio";
 
 interface HeroSectionProps {
   lang: Language;
@@ -80,8 +81,9 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
     maxWaveR: 1160,
   });
 
-  // Preload all PNG brand logos so chain swaps behind the torso stay crisp with zero flash
+  // Preload all PNG brand logos & water splash audio so chain swaps and click audio play instantaneously
   useEffect(() => {
+    preloadWaterSplashAudio();
     const preloaded: HTMLImageElement[] = [];
     for (const item of ORBIT_CATALOG) {
       if (item.id === "google") continue;
@@ -406,7 +408,10 @@ export function HeroSection({ lang: _lang, reducedMotion }: HeroSectionProps) {
           <div className="min-[900px]:col-span-6 flex flex-col items-center justify-end relative pt-4 min-[900px]:pt-4">
             <div
               onClick={() => {
-                if (!reducedMotion) setRippleReplayTick((n) => n + 1);
+                if (!reducedMotion) {
+                  setRippleReplayTick((n) => n + 1);
+                  void playWaterSplashSound(RIPPLE_INTRO_DURATION_MS);
+                }
               }}
               className="relative flex items-end justify-center w-[288px] h-[312px] min-[375px]:w-[358px] min-[375px]:h-[388px] sm:w-[464px] sm:h-[496px] lg:w-[526px] lg:h-[560px] cursor-pointer"
             >

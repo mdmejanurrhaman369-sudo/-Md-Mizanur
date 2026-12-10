@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { computeLetterRippleLiftPx, computeRippleState } from "./ripplePhysics";
+import {
+  computeLetterRippleLiftPx,
+  computeRippleSoundGain,
+  computeRippleState,
+} from "./ripplePhysics";
 
 test("computeRippleState expands smoothly over 5 seconds, carries with scroll, and fades toward bottom", () => {
   const start = computeRippleState(0, 900, 0, 0);
@@ -22,3 +26,16 @@ test("computeLetterRippleLiftPx lifts each letter by 2–3px at crest and settle
   const settled = computeLetterRippleLiftPx(700, 500, 90, 2.8);
   assert.equal(settled, 0);
 });
+
+test("computeRippleSoundGain peaks gently on splash impact and fades monotonically to 0", () => {
+  assert.equal(computeRippleSoundGain(0, 5000, 0.52), 0);
+  const peak = computeRippleSoundGain(25, 5000, 0.52);
+  const mid = computeRippleSoundGain(2000, 5000, 0.52);
+  const tail = computeRippleSoundGain(4200, 5000, 0.52);
+  const end = computeRippleSoundGain(5000, 5000, 0.52);
+
+  assert.ok(peak > 0.45 && peak <= 0.52);
+  assert.ok(mid > tail && tail > 0);
+  assert.equal(end, 0);
+});
+
