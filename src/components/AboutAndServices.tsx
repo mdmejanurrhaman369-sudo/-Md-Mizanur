@@ -138,6 +138,7 @@ export function AboutAndServices({ lang: _lang }: AboutAndServicesProps) {
           ================================================================ */}
       <section id="services" className="pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pb-7">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">{services.heading}</h2>
           <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             {services.cards.map((card, idx) => (
               <article

@@ -20,9 +20,11 @@ export function BrandMark({
   const [imgFailed, setImgFailed] = useState(false);
   const label = wordmark ?? BRAND_CONFIG.ownerShort[lang];
 
+  const showRaster = Boolean(BRAND_CONFIG.logoPath) && !imgFailed;
+
   return (
     <span className="inline-flex items-center gap-2.5 shrink-0">
-      {!imgFailed ? (
+      {showRaster ? (
         <img
           src={BRAND_CONFIG.logoPath}
           alt={label}

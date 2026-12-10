@@ -25,8 +25,8 @@ export const BRAND_CONFIG = {
     en: "+91 90468 78184",
     bn: "+৯১ ৯০৪৬৮ ৭৮১৮৪",
   },
-  // REPLACE: Logo path (/assets/logo.png if you add a raster logo file)
-  logoPath: "/assets/logo.png",
+  // Optional raster logo path (leave empty to render inline M/M monogram cleanly without 404s)
+  logoPath: "",
   // Profile photo provided by user (black-jacket Fayex portrait cutout)
   photoPath: "/assets/aistudio/image_9cd26fe5.png",
   roles: {
